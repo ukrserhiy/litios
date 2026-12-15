@@ -1,128 +1,198 @@
-# LITI (ЛІТІ) — Психолінгвістичний HR-аналіз
+# LITI Open
 
 <p align="center">
-  <img src="Union.png" alt="LITI Logo" width="200">
+  <img src="Union.png" alt="LITI logo" width="160">
 </p>
 
-**LITI** - психолінгвістична діагностика для рекрутингу ШІ-система для глибинного аналізу особистості на основі мовленнєвих патернів. Створена групою IT-компаній FRACTAL для об'єктивної оцінки потенціалу кандидатів.<br>
-**LITI**  — self-hosted інструмент для психолінгвістичного аналізу транскриптів інтерв'ю. Визначає особистісні риси кандидатів на основі мовних маркерів, використовуючи AI моделі через [OpenRouter](https://openrouter.ai/).
+<p align="center"><b>English</b> · <a href="#liti-open-українською">Українською</a></p>
 
-**Особливості:**
-- Всі дані зберігаються на вашому сервері (SQLite)
-- Історія аналізів не втрачається при перезавантаженні
-- Повний контроль над вашими даними
-- Один користувач, без авторизації
+**LITI Open** is an open-source psycholinguistic tool for self-knowledge. It reads how a person speaks and writes (word choice, grammar, how they talk about themselves, the future, effort and fatigue) and shows the language markers behind personality traits and emotional state, with an explanation of what each marker means and what research it rests on.
 
-## Можливості
+The tool is built for the person being analysed. It is not meant for judging other people.
 
-- **28 психологічних шкал**: Big Five, HEXACO, Dark Triad, PsyCap, MBTI, DISC та інші
-- **Аналіз мовних маркерів**: лексичні, синтаксичні, семантичні та дискурсивні патерни
-- **Відповідність вакансії**: аналіз резюме та інтерв'ю на відповідність вимогам
-- **Гнучкий вибір моделей**: від безкоштовних (GPT-OSS, Gemma, Nemotron) до преміум (Claude, GPT, Gemini)
-- **Історія аналізів**: збереження та перегляд попередніх результатів
-- **Експорт в PDF**: друк звітів для документації
+> **Status.** LITI started as an internal HR tool at FRACTAL, a Ukrainian group of IT companies. In December 2025 we released its code under the MIT license. This repository is now being rebuilt into a self-knowledge tool that runs on the person's own device. The current version still works as described in [How it works today](#how-it-works-today), including the cloud step. The interface still has fields left over from the HR version (candidate name, job vacancy matching); they will be removed.
 
-## Швидкий старт
+## Why
 
-> **Для новачків:** Якщо ви ніколи не працювали з серверами — читайте [INSTALL_GUIDE.md](INSTALL_GUIDE.md) з покроковими інструкціями.
+Language reveals a lot about a person. Employers, ad platforms and "emotion AI" vendors already use this, usually on their own servers, with formulas nobody can check. The person being analysed is the last to see the result, if they see it at all.
 
-### 1. Отримайте API ключ OpenRouter
+We want the opposite:
 
-1. Зареєструйтесь на [openrouter.ai](https://openrouter.ai/)
-2. Перейдіть в [API Keys](https://openrouter.ai/keys)
-3. Створіть новий ключ (назва: `LITI`)
-4. Скопіюйте ключ (починається з `sk-or-...`)
+- the analysis runs where the person is, on their phone or laptop;
+- the markers and their scientific basis are public, so anyone can check them;
+- the conclusions belong to the person they are about.
 
-### 2. Локальний запуск
+## How it works today
 
-#### Варіант A: Docker (рекомендовано)
+1. You paste a text or transcript: your journal, a voice note transcript, a conversation with yourself.
+2. You choose which scales to analyse.
+3. The text is sent from your browser to a language model through [OpenRouter](https://openrouter.ai) with your own API key. **This step leaves your device.** OpenRouter and the model provider you choose will receive the text.
+4. LITI shows a score from 0 to 10 for each scale. It does not yet show which markers it found in your text.
+5. History is stored locally in SQLite on the machine where you run LITI.
+
+There is no account, no analytics and no data collection by us. The cloud model call in step 3 is the part we are replacing (see [Roadmap](#roadmap)).
+
+## Roadmap
+
+| Stage | What changes |
+|---|---|
+| 1 | **Open marker library.** Every psycholinguistic and voice marker published separately under CC BY, with an explanation and its sources. |
+| 2 | **Text analysis in the browser.** No server and no cloud model; works offline as an installable web app (PWA). |
+| 3 | **Voice analysis in the browser.** Acoustic features of the voice (tension, tempo, pauses) computed on the device. The recording never leaves it. |
+| 4 | **Open validation study.** Markers compared with validated questionnaires on volunteers who chose to share anonymous data. Methods and results published, including markers that did not work. |
+| 5 | **Norms for other languages.** A guide to building a corpus and language norms for your own language. Ukrainian goes first. |
+
+The roadmap is shaped together with psychologists, peer-support volunteers and people who use the tool.
+
+## Scales
+
+LITI currently estimates 28 scales from language:
+
+- **Big Five:** Conscientiousness, Extraversion, Agreeableness, Neuroticism, Openness
+- **HEXACO:** Honesty-Humility
+- **Dark Triad:** Narcissism, Machiavellianism, Psychopathy
+- **PsyCap:** Hope, Self-efficacy, Resilience, Optimism
+- **IPC:** Agency, Communion
+- **Regulatory Focus:** Promotion, Prevention
+- **Self-Determination Theory:** Autonomy, Competence, Relatedness
+- **MBTI (4 dimensions)** and **DISC (4 styles):** popular typologies with weak scientific support. They are kept only for comparison and should not be read as evidence about a person.
+
+**Important.** The questionnaires behind these scales are validated. Estimating them from language is an active research area, and the markers used here have not yet been validated for this purpose. Treat the results as a mirror for reflection, not as a measurement.
+
+## Ethics and limits
+
+- LITI is a self-reflection tool. It is not a medical or psychological diagnosis and does not replace a specialist.
+- Do not use LITI to make decisions about other people (hiring, promotion, admission, scoring) without their informed consent. Under the EU AI Act, emotion recognition in the workplace and in education is prohibited.
+- If you analyse someone else's text, tell them and show them the result.
+
+## Quick start
+
+### Docker
 
 ```bash
-# Клонувати репозиторій
 git clone https://github.com/ukrserhiy/litios.git
 cd litios
-
-# Запустити через Docker Compose
 docker-compose up -d
-
-# Відкрити в браузері
-# http://localhost:8080
+# open http://localhost:8080
 ```
 
-#### Варіант B: Python напряму
+### Python
 
 ```bash
-# Клонувати репозиторій
 git clone https://github.com/ukrserhiy/litios.git
 cd litios
-
-# Створити віртуальне середовище
 python -m venv venv
-source venv/bin/activate  # Linux/Mac
-# або: venv\Scripts\activate  # Windows
-
-# Встановити залежності
+source venv/bin/activate    # Windows: venv\Scripts\activate
 pip install -r requirements.txt
-
-# Запустити сервер
 python server.py
-
-# Відкрити в браузері
-# http://localhost:8080
+# open http://localhost:8080
 ```
 
-### 3. Налаштування
+### Setup
 
-1. Відкрийте додаток в браузері
-2. Перейдіть до **Налаштування** (іконка шестерні)
-3. Вставте ваш OpenRouter API ключ
-4. Виберіть AI модель (щоб спробувати безкоштовно — `OpenAI: GPT-OSS 20B (FREE)`; для якісного результату — `Claude Haiku 4.5`)
-5. Увімкніть потрібні шкали аналізу
+1. Create an API key at [openrouter.ai/keys](https://openrouter.ai/keys).
+2. Open **Settings** (gear icon) and paste the key.
+3. Choose a model. `Gemma 4 31B (FREE)` costs nothing; `Claude Haiku 4.5` gives better results.
+4. Turn on the scales you want.
 
-## Деплой у хмару
+Step-by-step guide for beginners: [INSTALL_GUIDE.md](INSTALL_GUIDE.md).
 
-### Google Cloud Run (рекомендовано)
+## Tech stack
 
-```bash
-gcloud run deploy liti \
-  --source . \
-  --platform managed \
-  --region europe-west1 \
-  --allow-unauthenticated
+- Backend: Python 3.11, Flask, SQLite
+- Frontend: vanilla JavaScript and CSS, no frameworks
+- Models: any model available through OpenRouter
+- Deployment: Docker, Gunicorn
+
+## Project structure
+
+```
+litios/
+├── server.py           # Flask server, SQLite, API
+├── index.html          # the whole frontend
+├── data/
+│   ├── prompts.json    # scales, markers and model settings
+│   └── liti.db         # SQLite database (created automatically)
+├── Dockerfile
+├── docker-compose.yml
+├── requirements.txt
+└── INSTALL_GUIDE.md
 ```
 
-### Інші платформи
+## Related open work
 
-- **Railway**: одним кліком через `railway.json`
-- **Render**: безкоштовний план з обмеженнями
-- **Heroku**: через `Procfile`
-- **DigitalOcean App Platform**: автоматичний деплой з GitHub
+- **LITI Pantheon:** 133 psycholinguistic portraits of Ukrainian writers and public figures (Shevchenko, Lesya Ukrainka, Stus and others), built from their letters and diaries: [liti.org.ua](https://liti.org.ua)
+- **Ukrainian language corpora:** about 4 million words used to build Ukrainian speech norms.
 
-Детальні інструкції — див. [INSTALL_GUIDE.md](INSTALL_GUIDE.md)
+## Contributing
 
-## Використання
+We especially welcome:
 
-### Базовий аналіз
+- psychologists and linguists who can review markers and their sources;
+- people who want to build norms for their own language;
+- developers interested in on-device text and voice analysis.
 
-1. Введіть ім'я та прізвище кандидата
-2. Вставте текст транскрипту інтерв'ю
-3. Натисніть **"Почати аналіз"**
-4. Отримайте результати по вибраних шкалах
+Open an [issue](https://github.com/ukrserhiy/litios/issues) or send a pull request.
 
-### Аналіз відповідності вакансії
+## Author
 
-1. Увімкніть чекбокс **"Вакансія"**
-2. Вставте текст вакансії з вимогами
-3. (Опціонально) Увімкніть **"Резюме"** та вставте резюме кандидата
-4. Запустіть аналіз
-5. Отримайте таблицю відповідності вимогам:
-   - ✓ — відповідає
-   - ✗ — не відповідає
-   - ? — не зрозуміло
+**Serhii Sauta**, PhD in Psychology (psycholinguistics), Chief AI Officer at FRACTAL.
+[Google Scholar](https://scholar.google.com/citations?user=Q_boWawAAAAJ) · [liti.fractal.partners](https://liti.fractal.partners)
 
-## Шкали аналізу
+LITI received the 2024 "Technology Solution of the Year" award from the Union of Ukrainian Entrepreneurs (SUP).
+
+## License
+
+Code: [MIT](LICENSE). Marker descriptions and research materials: CC BY 4.0.
+
+---
+
+# LITI Open українською
+
+**LITI Open** — відкритий психолінгвістичний інструмент для самопізнання. Він читає, як людина говорить і пише (вибір слів, граматика, те, як вона говорить про себе, про майбутнє, зусилля і втому), і показує мовні маркери, що стоять за рисами особистості й емоційним станом. До кожного маркера є пояснення: що він означає і на які дослідження спирається.
+
+Інструмент зроблено для людини, яку аналізують. Для оцінювання інших людей він не призначений.
+
+> **Стан.** LITI починався як внутрішній HR-інструмент у FRACTAL, українській групі IT-компаній. У грудні 2025 року ми відкрили його код під ліцензією MIT. Зараз цей репозиторій перебудовується в інструмент самопізнання, що працює на пристрої самої людини. Поточна версія працює так, як описано в розділі [Як це працює сьогодні](#як-це-працює-сьогодні), разом із хмарним кроком. В інтерфейсі ще лишилися поля від HR-версії (ім'я кандидата, звірка з вакансією); їх буде прибрано.
+
+## Навіщо
+
+Мова багато розповідає про людину. Роботодавці, рекламні платформи й постачальники «емоційного ШІ» вже цим користуються, зазвичай на власних серверах і за формулами, які ніхто не може перевірити. Людина, яку аналізують, бачить результат останньою, якщо взагалі бачить.
+
+Ми хочемо навпаки:
+
+- аналіз відбувається там, де людина: на її телефоні чи ноутбуці;
+- маркери та їхнє наукове підґрунтя відкриті, тож перевірити їх може будь-хто;
+- висновки належать людині, про яку вони.
+
+## Як це працює сьогодні
+
+1. Ви вставляєте текст або транскрипт: свій щоденник, розшифровку голосової нотатки, розмову із собою.
+2. Обираєте шкали для аналізу.
+3. Текст іде з вашого браузера до мовної моделі через [OpenRouter](https://openrouter.ai) з вашим власним API-ключем. **На цьому кроці текст залишає ваш пристрій.** Його отримають OpenRouter і постачальник моделі, яку ви обрали.
+4. LITI показує бал від 0 до 10 за кожною шкалою. Які саме маркери він знайшов у вашому тексті, він поки не показує.
+5. Історія зберігається локально в SQLite на машині, де ви запустили LITI.
+
+Облікового запису, аналітики й збору даних з нашого боку немає. Хмарний виклик моделі з кроку 3 ми якраз замінюємо (див. [План](#план)).
+
+## План
+
+| Етап | Що змінюється |
+|---|---|
+| 1 | **Відкрита бібліотека маркерів.** Кожен психолінгвістичний і голосовий маркер опубліковано окремо під CC BY, з поясненням і джерелами. |
+| 2 | **Аналіз тексту в браузері.** Без сервера і без хмарної моделі; працює офлайн як вебзастосунок, який можна встановити (PWA). |
+| 3 | **Аналіз голосу в браузері.** Акустичні ознаки голосу (напруга, темп, паузи) обчислюються на пристрої. Запис його не залишає. |
+| 4 | **Відкрите валідаційне дослідження.** Маркери порівнюємо з валідованими опитувальниками на добровольцях, які самі погодилися поділитися анонімними даними. Методику й результати публікуємо, разом із маркерами, які не спрацювали. |
+| 5 | **Норми для інших мов.** Посібник, як зібрати корпус і побудувати мовні норми для своєї мови. Українська буде першою. |
+
+План ми формуємо разом із психологами, волонтерами взаємопідтримки та людьми, які користуються інструментом.
+
+## Шкали
+
+Зараз LITI оцінює за мовленням 28 шкал.
 
 ### Big Five (Велика п'ятірка)
+
 | Шкала | Опис |
 |-------|------|
 | Сумлінність | Організованість, відповідальність, планування |
@@ -132,82 +202,109 @@ gcloud run deploy liti \
 | Відкритість | Креативність, допитливість, новаторство |
 
 ### HEXACO
+
 | Шкала | Опис |
 |-------|------|
 | Чесність-Смиренність | Щирість, скромність, етичність |
 
 ### Dark Triad (Темна тріада)
-| Шкала | Опис | Інтерпретація |
-|-------|------|---------------|
-| Нарцисизм | Грандіозність, потреба у визнанні | Високий бал = ризик |
-| Макіавеллізм | Маніпулятивність, цинізм | Високий бал = ризик |
-| Психопатія | Відсутність емпатії, імпульсивність | Високий бал = ризик |
+
+| Шкала | Опис |
+|-------|------|
+| Нарцисизм | Грандіозність, потреба у визнанні |
+| Макіавеллізм | Маніпулятивність, цинізм |
+| Психопатія | Брак емпатії, імпульсивність |
 
 ### PsyCap (Психологічний капітал)
+
 | Шкала | Опис |
 |-------|------|
 | Надія | Цілеспрямованість, пошук альтернатив |
-| Самоефективність | Впевненість у здібностях |
+| Самоефективність | Впевненість у власних здібностях |
 | Стійкість | Відновлення після невдач |
 | Оптимізм | Позитивні очікування |
 
-### MBTI (Типологія Маєрс-Бріґґс)
-| Шкала | Опис |
-|-------|------|
-| Екстраверсія/Інтроверсія | Джерело енергії: зовнішній vs внутрішній світ |
-| Сенсорика/Інтуїція | Збір інформації: конкретні факти vs загальні патерни |
-| Мислення/Почуття | Прийняття рішень: логіка vs цінності |
-| Судження/Сприйняття | Стиль життя: структурованість vs гнучкість |
-
-### DISC (Поведінкові стилі)
-| Шкала | Опис |
-|-------|------|
-| Домінування (D) | Рішучість, орієнтація на результат |
-| Вплив (I) | Комунікабельність, оптимізм, переконання |
-| Стабільність (S) | Терплячість, надійність, командна робота |
-| Сумлінність (C) | Точність, аналітичність, якість |
-
 ### Інші шкали
-- **IPC**: Агентність, Комунальність
-- **Regulatory Focus**: Фокус просування, Фокус запобігання
-- **SDT**: Автономія, Компетентність, Зв'язаність
+
+- **IPC:** Агентність, Комунальність
+- **Regulatory Focus:** Фокус просування, Фокус запобігання
+- **Теорія самодетермінації (SDT):** Автономія, Компетентність, Зв'язаність
+
+### MBTI і DISC
+
+**MBTI (4 виміри)** і **DISC (4 стилі)** — популярні типології зі слабким науковим підґрунтям. Вони лишаються тільки для порівняння, і доказом чогось про людину їх вважати не можна.
+
+**Важливо.** Опитувальники, на яких засновані ці шкали, валідовані. Оцінювання тих самих шкал за мовленням — активна галузь досліджень, і маркери, використані тут, для цього ще не валідовані. Сприймайте результат як дзеркало для роздумів. Вимірюванням він не є.
+
+## Етика й обмеження
+
+- LITI — інструмент саморефлексії. Це не медичний і не психологічний діагноз, і фахівця він не замінює.
+- Не використовуйте LITI для рішень про інших людей (найм, підвищення, вступ, скоринг) без їхньої поінформованої згоди. За Актом ЄС про штучний інтелект розпізнавання емоцій на робочому місці та в освіті заборонене.
+- Якщо аналізуєте чужий текст, скажіть про це людині й покажіть їй результат.
+
+## Швидкий старт
+
+### Docker
+
+```bash
+git clone https://github.com/ukrserhiy/litios.git
+cd litios
+docker-compose up -d
+# відкрийте http://localhost:8080
+```
+
+### Python
+
+```bash
+git clone https://github.com/ukrserhiy/litios.git
+cd litios
+python -m venv venv
+source venv/bin/activate    # Windows: venv\Scripts\activate
+pip install -r requirements.txt
+python server.py
+# відкрийте http://localhost:8080
+```
+
+### Налаштування
+
+1. Створіть API-ключ на [openrouter.ai/keys](https://openrouter.ai/keys).
+2. Відкрийте **Налаштування** (іконка шестерні) і вставте ключ.
+3. Оберіть модель. `Gemma 4 31B (FREE)` нічого не коштує; `Claude Haiku 4.5` дає кращий результат.
+4. Увімкніть потрібні шкали.
+
+Покрокова інструкція для початківців: [INSTALL_GUIDE.md](INSTALL_GUIDE.md).
 
 ## Технічний стек
 
-- **Backend**: Python 3.11, Flask, SQLite
-- **Frontend**: Vanilla JS, CSS3 (без фреймворків)
-- **AI**: OpenRouter API (Claude, GPT-4, Gemini, DeepSeek)
-- **Deployment**: Docker, Gunicorn
+- Backend: Python 3.11, Flask, SQLite
+- Frontend: чистий JavaScript і CSS, без фреймворків
+- Моделі: будь-яка модель, доступна через OpenRouter
+- Розгортання: Docker, Gunicorn
 
-## Структура проекту
+## Структура проєкту
 
 ```
 litios/
-├── server.py           # Flask сервер з SQLite та API
-├── index.html          # Весь фронтенд (HTML/CSS/JS)
-├── Union.png           # Логотип
-├── favicon.png         # Іконка
+├── server.py           # сервер Flask, SQLite, API
+├── index.html          # увесь фронтенд
 ├── data/
-│   ├── prompts.json    # Налаштування шкал та моделей (початкові)
-│   └── liti.db         # SQLite база даних (створюється автоматично)
-├── Dockerfile          # Docker конфігурація
-├── docker-compose.yml  # Локальний запуск
-├── requirements.txt    # Python залежності
-├── INSTALL_GUIDE.md    # Детальна інструкція встановлення
-└── README.md           # Документація
+│   ├── prompts.json    # шкали, маркери й налаштування моделей
+│   └── liti.db         # база SQLite (створюється автоматично)
+├── Dockerfile
+├── docker-compose.yml
+├── requirements.txt
+└── INSTALL_GUIDE.md
 ```
 
 ## API
 
-### Ендпоінти
-
 | Метод | Шлях | Опис |
 |-------|------|------|
-| GET | `/api/prompts` | Отримати налаштування промптів і шкал |
+| GET | `/api/prompts` | Отримати промпти, шкали й моделі |
 | POST | `/api/prompts` | Зберегти промпти |
-| GET/POST | `/api/prompts/scales` | Отримати/зберегти шкали |
-| GET/POST | `/api/settings` | Налаштування (API ключ, модель) |
-| GET/POST | `/api/models` | Отримати/зберегти моделі AI |
+| GET/POST | `/api/prompts/scales` | Отримати або зберегти шкали |
+| GET/POST | `/api/settings` | Налаштування (API-ключ, модель) |
+| GET/POST | `/api/models` | Отримати або зберегти список моделей |
 | GET | `/api/history` | Історія аналізів |
 | POST | `/api/history/add` | Додати аналіз |
 | DELETE | `/api/history/{id}` | Видалити аналіз |
@@ -215,23 +312,54 @@ litios/
 
 ## Вартість
 
-LITI використовує OpenRouter для доступу до AI моделей. Орієнтовна вартість на один аналіз (20 шкал):
+Сам LITI безкоштовний. Платною може бути модель, яку ви обрали в OpenRouter.
 
-| Тір | Моделі у списку | Ціна за 1M токенів (вхід/вихід) |
+| Рівень | Приклади моделей | Ціна за 1 млн токенів (вхід / вихід) |
 |-----|-----------------|----------------------------------|
-| FREE | GPT-OSS 20B, Gemma 4 31B, Gemma 4 26B, Nemotron 3 Super 120B, Nemotron 3 Nano 30B, Ling 3.0 Tiny, North Mini | $0 |
+| FREE | Gemma 4 31B, Gemma 4 26B | $0 |
 | Budget | GPT-OSS 120B, GPT-5 Nano, Gemini 2.5 Flash Lite, DeepSeek V4 Flash, GPT-4o Mini | $0.04–0.15 / $0.17–0.60 |
 | Standard | GPT-5 Mini, GPT-4.1 Mini, Gemini 3.1 Flash Lite, Gemini 3 Flash Preview, Grok 4.3 | $0.25–1.25 / $1.50–3.00 |
 | Pro | Claude Haiku 4.5, Gemini 3.1 Pro Preview, Claude Sonnet 5, GPT-5.2 | $1.00–2.00 / $5.00–14.00 |
 
-Ціни змінюються — актуальні дивіться на [openrouter.ai/models](https://openrouter.ai/models).
-Кнопка «Оновити моделі з OpenRouter» у налаштуваннях підтягує поточний список.
+Ціни й перелік моделей змінюються, актуальні дивіться на [openrouter.ai/models](https://openrouter.ai/models). Кнопка «Оновити моделі з OpenRouter» у налаштуваннях підтягує поточний список.
+
+## Суміжні відкриті роботи
+
+- **Пантеон LITI:** 133 психолінгвістичні портрети українських письменників і публічних діячів (Шевченко, Леся Українка, Стус та інші), побудовані на їхніх листах і щоденниках: [liti.org.ua](https://liti.org.ua)
+- **Корпуси української мови:** близько 4 млн слів, на яких будуються норми українського мовлення.
+
+## Як долучитися
+
+Особливо чекаємо на:
+
+- психологів і лінгвістів, які можуть перевірити маркери та їхні джерела;
+- людей, які хочуть побудувати норми для своєї мови;
+- розробників, яким цікавий аналіз тексту й голосу на пристрої.
+
+Створіть [issue](https://github.com/ukrserhiy/litios/issues) або надішліть pull request.
+
+Телеграм-канал про LITI: [t.me/liti_ai](https://t.me/liti_ai). ШІ-бот із відповідями про LITI: [gemini.google.com/gem/e21e0ab8382a](https://gemini.google.com/gem/e21e0ab8382a).
+
+## Автор
+
+**Сергій Саута**, PhD з психології (психолінгвістика), Chief AI Officer у FRACTAL.
+[Google Scholar](https://scholar.google.com/citations?user=Q_boWawAAAAJ) · [liti.fractal.partners](https://liti.fractal.partners)
+
+LITI отримав відзнаку «Технологічне рішення року» 2024 від Спілки українських підприємців (СУП).
+
+## Ліцензія
+
+Код: [MIT](LICENSE). Описи маркерів і дослідницькі матеріали: CC BY 4.0.
 
 ## Changelog
 
+### 2026-12-15
+- README переписано: англійська версія вгорі, українська нижче; опис відповідає новому напряму (інструмент самопізнання)
+- Зі списку моделей прибрано 5 безкоштовних, яких більше немає в OpenRouter; першою у списку тепер стоїть жива `Gemma 4 31B (FREE)`
+
 ### v1.2.1 (2026-08-10)
 - **Оновлено список моделей**: 10 із 18 попередніх більше не існували в OpenRouter,
-  зокрема всі сім безкоштовних — застосунок повертав помилку на першому ж запуску
+  зокрема всі сім безкоштовних, і застосунок повертав помилку на першому ж запуску
 - Замість них 21 актуальна модель, кожен ідентифікатор звірено з живим списком OpenRouter
 - Ціни в назвах моделей перераховано за фактичними
 - Розділ «Вартість» приведено у відповідність до списку в застосунку
@@ -252,31 +380,3 @@ LITI використовує OpenRouter для доступу до AI моде�
 - 20 психологічних шкал (Big Five, HEXACO, Dark Triad, PsyCap, IPC, RF, SDT)
 - Docker та docker-compose підтримка
 - Аналіз відповідності вакансії
-
-## Ліцензія
-
-[MIT License](LICENSE) — вільне використання для комерційних та некомерційних проектів.
-
-Цей проект розроблено компанією **FRACTAL** та надано спільноті як open-source інструмент. Ви можете:
-- Використовувати у власних проектах (комерційних та некомерційних)
-- Модифікувати та адаптувати під свої потреби
-- Розповсюджувати з вказанням авторства
-
-## Автор
-
-Розроблено [FRACTAL](https://fractal.partners) — Psycholinguistic HR Analysis Tools
-
-**Сайт продукту:** [liti.fractal.partners](https://liti.fractal.partners)
-
-## Внесок у проект
-
-Маєте ідеї чи знайшли баг? Будемо раді вашому внеску:
-- Створіть [Issue](https://github.com/ukrserhiy/litios/issues) для повідомлення про проблему
-- Надішліть Pull Request з вашими покращеннями
-
----
-
-**Питання?** 
-Ось ШІ бот по LITI: https://gemini.google.com/gem/e21e0ab8382a
-Тут телеграм канал по LITI: https://t.me/liti_ai
-Створіть [Issue](https://github.com/ukrserhiy/litios/issues) або зв'яжіться з [FRACTAL](https://fractal.partners).

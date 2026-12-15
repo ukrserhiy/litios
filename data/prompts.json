@@ -1,11 +1,6 @@
 {
   "models": [
     {
-      "id": "openai/gpt-oss-20b:free",
-      "name": "OpenAI: GPT-OSS 20B (FREE)",
-      "provider": "FREE"
-    },
-    {
       "id": "google/gemma-4-31b-it:free",
       "name": "Google: Gemma 4 31B (FREE)",
       "provider": "FREE"
@@ -13,26 +8,6 @@
     {
       "id": "google/gemma-4-26b-a4b-it:free",
       "name": "Google: Gemma 4 26B (FREE)",
-      "provider": "FREE"
-    },
-    {
-      "id": "nvidia/nemotron-3-super-120b-a12b:free",
-      "name": "NVIDIA: Nemotron 3 Super 120B (FREE)",
-      "provider": "FREE"
-    },
-    {
-      "id": "nvidia/nemotron-3-nano-30b-a3b:free",
-      "name": "NVIDIA: Nemotron 3 Nano 30B (FREE)",
-      "provider": "FREE"
-    },
-    {
-      "id": "inclusionai/ling-3.0-tiny:free",
-      "name": "InclusionAI: Ling 3.0 Tiny (FREE)",
-      "provider": "FREE"
-    },
-    {
-      "id": "cohere/north-mini-code:free",
-      "name": "Cohere: North Mini (FREE)",
       "provider": "FREE"
     },
     {
