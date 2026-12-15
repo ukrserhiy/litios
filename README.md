@@ -6,7 +6,7 @@
 
 <p align="center"><b>English</b> · <a href="#liti-open-українською">Українською</a></p>
 
-**LITI Open** is an open-source psycholinguistic tool for self-knowledge. It reads how a person speaks and writes (word choice, grammar, how they talk about themselves, the future, effort and fatigue) and shows the language markers behind personality traits and emotional state, with an explanation of what each marker means and what research it rests on.
+**LITI Open** is an open-source psycholinguistic tool for self-knowledge. It reads how a person speaks and writes (word choice, grammar, how they talk about themselves, the future, effort and fatigue) and will show the language markers behind personality traits and emotional state, with an explanation of what each marker means and what research it rests on.
 
 The tool is built for the person being analysed. It is not meant for judging other people.
 
@@ -143,13 +143,13 @@ LITI received the 2024 "Technology Solution of the Year" award from the Union of
 
 ## License
 
-Code: [MIT](LICENSE). Marker descriptions and research materials: CC BY 4.0.
+Code: [MIT](LICENSE). Marker descriptions and research materials will be published under CC BY 4.0.
 
 ---
 
 # LITI Open українською
 
-**LITI Open** — відкритий психолінгвістичний інструмент для самопізнання. Він читає, як людина говорить і пише (вибір слів, граматика, те, як вона говорить про себе, про майбутнє, зусилля і втому), і показує мовні маркери, що стоять за рисами особистості й емоційним станом. До кожного маркера є пояснення: що він означає і на які дослідження спирається.
+**LITI Open** — відкритий психолінгвістичний інструмент для самопізнання. Він читає, як людина говорить і пише (вибір слів, граматика, те, як вона говорить про себе, про майбутнє, зусилля і втому), і покаже мовні маркери, що стоять за рисами особистості й емоційним станом. До кожного маркера буде пояснення: що він означає і на які дослідження спирається.
 
 Інструмент зроблено для людини, яку аналізують. Для оцінювання інших людей він не призначений.
 
@@ -349,7 +349,7 @@ LITI отримав відзнаку «Технологічне рішення �
 
 ## Ліцензія
 
-Код: [MIT](LICENSE). Описи маркерів і дослідницькі матеріали: CC BY 4.0.
+Код: [MIT](LICENSE). Описи маркерів і дослідницькі матеріали будуть опубліковані під CC BY 4.0.
 
 ## Changelog
 
