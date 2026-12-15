@@ -121,7 +121,7 @@ litios/
 
 ## Related open work
 
-- **LITI Pantheon:** 133 psycholinguistic portraits of Ukrainian writers and public figures (Shevchenko, Lesya Ukrainka, Stus and others), built from their letters and diaries: [liti.org.ua](https://liti.org.ua)
+- **LITI Pantheon:** 112 psycholinguistic portraits of Ukrainian writers and public figures (Shevchenko, Lesya Ukrainka, Stus and others), built from their letters and diaries: [liti.org.ua](https://liti.org.ua)
 - **Ukrainian language corpora:** about 4 million words used to build Ukrainian speech norms.
 
 ## Contributing
@@ -325,7 +325,7 @@ litios/
 
 ## Суміжні відкриті роботи
 
-- **Пантеон LITI:** 133 психолінгвістичні портрети українських письменників і публічних діячів (Шевченко, Леся Українка, Стус та інші), побудовані на їхніх листах і щоденниках: [liti.org.ua](https://liti.org.ua)
+- **Пантеон LITI:** 112 психолінгвістичних портретів українських письменників і публічних діячів (Шевченко, Леся Українка, Стус та інші), побудовані на їхніх листах і щоденниках: [liti.org.ua](https://liti.org.ua)
 - **Корпуси української мови:** близько 4 млн слів, на яких будуються норми українського мовлення.
 
 ## Як долучитися
