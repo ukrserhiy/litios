@@ -154,6 +154,8 @@ We especially welcome:
 
 Open an [issue](https://github.com/ukrserhiy/litios/issues) or send a pull request.
 
+Please follow our [Code of Conduct](CODE_OF_CONDUCT.md). Deployment options: [DEPLOY.md](DEPLOY.md).
+
 ## Author
 
 **Serhii Sauta**, PhD in Psychology (psycholinguistics).
@@ -378,6 +380,8 @@ litios/
 
 Створіть [issue](https://github.com/ukrserhiy/litios/issues) або надішліть pull request.
 
+Дотримуйтесь нашого [Кодексу поведінки](CODE_OF_CONDUCT.md#кодекс-поведінки). Варіанти розгортання: [DEPLOY.md](DEPLOY.md#деплой-liti).
+
 Телеграм-канал про LITI: [t.me/liti_ai](https://t.me/liti_ai). ШІ-бот із відповідями про LITI: [gemini.google.com/gem/e21e0ab8382a](https://gemini.google.com/gem/e21e0ab8382a).
 
 ## Автор
@@ -392,6 +396,12 @@ LITI отримав відзнаку «Технологічне рішення �
 Код: [MIT](LICENSE). Описи маркерів і дослідницькі матеріали будуть опубліковані під CC BY 4.0.
 
 ## Changelog
+
+### v1.4.7 (2026-12-16)
+- `INSTALL_GUIDE.md` і `DEPLOY.md` тепер мають англійську версію вгорі (українська нижче)
+- Обидві інструкції узгоджено з [PRIVACY.md](PRIVACY.md): попередження, що в хмарі LITI може відкрити будь-хто з адресою; ключ OpenRouter зберігається в `data/liti.db`, а не в браузері; змінна `HOST`; локальна модель як рекомендований варіант; виправлено назву кнопки «Запустити аналіз»
+- Додано [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) (на основі Contributor Covenant 2.1)
+- Код застосунку не змінювався
 
 ### v1.4.6 (2026-12-16)
 - Окремий файл [PRIVACY.md](PRIVACY.md): що зберігається, куди йде текст, як видалити дані
