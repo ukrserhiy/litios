@@ -10,7 +10,7 @@
 
 The tool is built for the person being analysed. It is not meant for judging other people.
 
-> **Status.** LITI started as an internal HR tool at FRACTAL, a Ukrainian group of IT companies. In December 2025 we released its code under the MIT license. This repository is now being rebuilt into a self-knowledge tool that runs on the person's own device. The current version still works as described in [How it works today](#how-it-works-today), including the cloud step. The interface still has fields left over from the HR version (candidate name, job vacancy matching); they will be removed.
+> **Status.** LITI started as an internal HR tool. In December 2025 we released its code under the MIT license. This repository is now being rebuilt into a self-knowledge tool that runs on the person's own device. The current version still works as described in [How it works today](#how-it-works-today), including the cloud step. The interface still has fields left over from the HR version (candidate name, job vacancy matching); they will be removed.
 
 ## Why
 
@@ -150,8 +150,8 @@ Open an [issue](https://github.com/ukrserhiy/litios/issues) or send a pull reque
 
 ## Author
 
-**Serhii Sauta**, PhD in Psychology (psycholinguistics), Chief AI Officer at FRACTAL.
-[Google Scholar](https://scholar.google.com/citations?user=Q_boWawAAAAJ) · [liti.fractal.partners](https://liti.fractal.partners)
+**Serhii Sauta**, PhD in Psychology (psycholinguistics).
+[Google Scholar](https://scholar.google.com/citations?user=Q_boWawAAAAJ)
 
 LITI received the 2024 "Technology Solution of the Year" award from the Union of Ukrainian Entrepreneurs (SUP).
 
@@ -167,7 +167,7 @@ Code: [MIT](LICENSE). Marker descriptions and research materials will be publish
 
 Інструмент зроблено для людини, яку аналізують. Для оцінювання інших людей він не призначений.
 
-> **Стан.** LITI починався як внутрішній HR-інструмент у FRACTAL, українській групі IT-компаній. У грудні 2025 року ми відкрили його код під ліцензією MIT. Зараз цей репозиторій перебудовується в інструмент самопізнання, що працює на пристрої самої людини. Поточна версія працює так, як описано в розділі [Як це працює сьогодні](#як-це-працює-сьогодні), разом із хмарним кроком. В інтерфейсі ще лишилися поля від HR-версії (ім'я кандидата, звірка з вакансією); їх буде прибрано.
+> **Стан.** LITI починався як внутрішній HR-інструмент. У грудні 2025 року ми відкрили його код під ліцензією MIT. Зараз цей репозиторій перебудовується в інструмент самопізнання, що працює на пристрої самої людини. Поточна версія працює так, як описано в розділі [Як це працює сьогодні](#як-це-працює-сьогодні), разом із хмарним кроком. В інтерфейсі ще лишилися поля від HR-версії (ім'я кандидата, звірка з вакансією); їх буде прибрано.
 
 ## Навіщо
 
@@ -370,8 +370,8 @@ litios/
 
 ## Автор
 
-**Сергій Саута**, PhD з психології (психолінгвістика), Chief AI Officer у FRACTAL.
-[Google Scholar](https://scholar.google.com/citations?user=Q_boWawAAAAJ) · [liti.fractal.partners](https://liti.fractal.partners)
+**Сергій Саута**, PhD з психології (психолінгвістика).
+[Google Scholar](https://scholar.google.com/citations?user=Q_boWawAAAAJ)
 
 LITI отримав відзнаку «Технологічне рішення року» 2024 від Спілки українських підприємців (СУП).
 
@@ -380,6 +380,10 @@ LITI отримав відзнаку «Технологічне рішення �
 Код: [MIT](LICENSE). Описи маркерів і дослідницькі матеріали будуть опубліковані під CC BY 4.0.
 
 ## Changelog
+
+### v1.3.2 (2026-12-16)
+- Свіжий список моделей OpenRouter: Qwen4 35B A3B, DeepSeek V4.1 Flash, GPT-6 Luna, Claude Haiku 5.5, Gemini 3.8 Flash, Claude Sonnet 5.5, GPT-6.2 Sol та інші; застарілі прибрано. Наявна установка отримає новий список після скидання налаштувань до стандартних
+- Прибрано логотипи й посилання компанії з бічної панелі, README і PDF-звітів
 
 ### v1.3.1 (2026-12-16)
 - Безпека: ключ OpenRouter надсилається лише тоді, коли в списку обрано саме OpenRouter. Раніше його могла отримати своя адреса з «openrouter.ai» в кінці назви, наприклад `evilopenrouter.ai`

@@ -499,4 +499,4 @@ gcloud run deploy liti --source . --platform managed --region europe-west1 --all
 **Складність:** ⭐⭐ (для нетехнічних користувачів)
 **Результат:** Власний інструмент психолінгвістичного HR-аналізу
 
-**Сайт продукту:** [liti.fractal.partners](https://liti.fractal.partners)
+**Код і оновлення:** [github.com/ukrserhiy/litios](https://github.com/ukrserhiy/litios)

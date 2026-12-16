@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LITI - Психолінгвістичний аналіз особистості від FRACTAL</title>
+    <title>LITI - Психолінгвістичний аналіз особистості</title>
     <link rel="icon" type="image/png" href="favicon.png">
     <link rel="apple-touch-icon" href="favicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -275,48 +275,6 @@
         @keyframes pulse {
             0%, 100% { opacity: 1; }
             50% { opacity: 0.5; }
-        }
-
-        /* Fractal Footer */
-        .fractal-footer {
-            margin-top: 20px;
-            padding-top: 20px;
-            border-top: 1px solid var(--border-color);
-            text-align: center;
-        }
-
-        .fractal-link {
-            display: inline-flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 8px;
-            text-decoration: none;
-            color: var(--text-muted);
-            transition: all 0.3s ease;
-            padding: 10px;
-            border-radius: 10px;
-        }
-
-        .fractal-link:hover {
-            color: var(--text-primary);
-            background: var(--bg-elevated);
-        }
-
-        .fractal-link svg {
-            width: 100px;
-            height: 40px;
-            opacity: 0.6;
-            transition: opacity 0.3s ease;
-        }
-
-        .fractal-link:hover svg {
-            opacity: 1;
-        }
-
-        .fractal-link span {
-            font-size: 10px;
-            letter-spacing: 1px;
-            text-transform: uppercase;
         }
 
         /* Main Content */
@@ -1319,11 +1277,6 @@
             .results-summary {
                 grid-template-columns: 1fr;
             }
-            .fractal-footer {
-                display: block !important;
-                margin-top: 16px;
-                padding-top: 16px;
-            }
             .sidebar-footer {
                 margin-top: 16px;
             }
@@ -1431,9 +1384,6 @@
             }
             .main-content {
                 margin-left: 0;
-            }
-            .fractal-footer {
-                display: block !important;
             }
         }
 
@@ -1594,13 +1544,6 @@
             <div class="api-status">
                 <div class="api-status-dot" id="apiStatusDot"></div>
                 <span id="apiStatusText">API не налаштовано</span>
-            </div>
-
-            <div class="fractal-footer">
-                <a href="https://liti.fractal.partners/" target="_blank" class="fractal-link" style="margin-bottom: 16px; display: flex; flex-direction: column; align-items: center;">
-                    <img src="Union.png" alt="LITI" style="width: 96px; height: auto; opacity: 0.6; transition: opacity 0.3s ease;">
-                    <span style="font-size: 18px; font-weight: 600; opacity: 0.6; margin-top: 8px;">LITI</span>
-                </a>
             </div>
         </div>
     </aside>
@@ -2133,7 +2076,7 @@ Return ONLY JSON without any additional text.</textarea>
 
             <div class="form-group">
                 <label class="form-label">ID моделі *</label>
-                <input type="text" class="form-input" id="modelId" placeholder="anthropic/claude-sonnet-4" required maxlength="100">
+                <input type="text" class="form-input" id="modelId" placeholder="anthropic/claude-sonnet-5.5" required maxlength="100">
                 <p class="form-hint">Для OpenRouter знайдіть ID на <a href="https://openrouter.ai/models" target="_blank">openrouter.ai/models</a>; для локальної програми це назва моделі, наприклад <code>gemma3</code>.</p>
             </div>
 
@@ -4643,8 +4586,8 @@ C. МАРКЕРИ НИЗЬКОЇ ЗВ'ЯЗАНОСТІ (негативні ін�
                     <div class="summary-grid">${summaryHTML}</div>
                     <div>${contentHTML}</div>
                     <div class="footer">
-                        <p>LITI - Psycholinguistic HR Analysis Tool by FRACTAL</p>
-                        <p>https://liti.fractal.partners</p>
+                        <p>LITI - Psycholinguistic Analysis</p>
+                        <p>https://github.com/ukrserhiy/litios</p>
                     </div>
                 </body>
                 </html>
@@ -4718,7 +4661,7 @@ C. МАРКЕРИ НИЗЬКОЇ ЗВ'ЯЗАНОСТІ (негативні ін�
                     .replace('{{scoresText}}', scoresText)
                     .replace('{{interviewText}}', (analysis.inputText || 'Текст інтерв\'ю недоступний').substring(0, 8000));
 
-                const selectedModel = document.getElementById('aiModel').value || 'anthropic/claude-haiku-4.5';
+                const selectedModel = document.getElementById('aiModel').value || 'anthropic/claude-haiku-5.5';
 
                 const response = await apiFetch('/chat/completions', {
                     method: 'POST',
@@ -4996,7 +4939,7 @@ Demo Candidate демонструє збалансований психолог�
 
                     <div class="footer">
                         Згенеровано системою LITI - Психолінгвістичний аналіз особистості<br>
-                        https://liti.fractal.partners
+                        https://github.com/ukrserhiy/litios
                     </div>
                 </body>
                 </html>

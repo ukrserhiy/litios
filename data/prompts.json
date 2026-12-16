@@ -11,73 +11,63 @@
       "provider": "FREE"
     },
     {
-      "id": "openai/gpt-oss-120b",
-      "name": "GPT-OSS 120B ($0.04/$0.17)",
+      "id": "qwen/qwen4-35b-a3b",
+      "name": "Qwen4 35B A3B ($0.024/$0.144)",
       "provider": "Budget"
     },
     {
-      "id": "openai/gpt-5-nano",
-      "name": "GPT-5 Nano ($0.05/$0.4)",
+      "id": "deepseek/deepseek-v4.1-flash",
+      "name": "DeepSeek V4.1 Flash ($0.05/$0.48)",
       "provider": "Budget"
     },
     {
-      "id": "google/gemini-2.5-flash-lite",
-      "name": "Gemini 2.5 Flash Lite ($0.1/$0.4)",
+      "id": "openai/gpt-6-luna",
+      "name": "GPT-6 Luna ($0.1/$0.5)",
       "provider": "Budget"
     },
     {
-      "id": "deepseek/deepseek-v4-flash",
-      "name": "DeepSeek V4 Flash ($0.14/$0.28)",
+      "id": "anthropic/claude-haiku-5.5",
+      "name": "Claude Haiku 5.5 ($0.1/$0.5)",
       "provider": "Budget"
     },
     {
-      "id": "openai/gpt-4o-mini",
-      "name": "GPT-4o Mini ($0.15/$0.6)",
+      "id": "qwen/qwen3.8-flash",
+      "name": "Qwen3.8 Flash ($0.15/$0.47)",
       "provider": "Budget"
     },
     {
-      "id": "openai/gpt-5-mini",
-      "name": "GPT-5 Mini ($0.25/$2)",
+      "id": "mistralai/mistral-large-4-0",
+      "name": "Mistral Large 4 ($0.7/$2.1)",
       "provider": "Standard"
     },
     {
-      "id": "openai/gpt-4.1-mini",
-      "name": "GPT-4.1 Mini ($0.4/$1.6)",
+      "id": "google/gemini-3.8-flash",
+      "name": "Gemini 3.8 Flash ($0.825/$4.125)",
       "provider": "Standard"
     },
     {
-      "id": "google/gemini-3.1-flash-lite",
-      "name": "Gemini 3.1 Flash Lite ($0.25/$1.5)",
+      "id": "openai/gpt-6.1-terra",
+      "name": "GPT-6.1 Terra ($1/$5)",
       "provider": "Standard"
     },
     {
-      "id": "google/gemini-3-flash-preview",
-      "name": "Gemini 3 Flash Preview ($0.5/$3)",
-      "provider": "Standard"
-    },
-    {
-      "id": "x-ai/grok-4.3",
-      "name": "Grok 4.3 ($1.25/$2.5)",
-      "provider": "Standard"
-    },
-    {
-      "id": "anthropic/claude-haiku-4.5",
-      "name": "Claude Haiku 4.5 ($1/$5)",
+      "id": "google/gemini-4-hydrogen",
+      "name": "Gemini 4 Hydrogen ($1.5/$7.5)",
       "provider": "Pro"
     },
     {
-      "id": "google/gemini-3.1-pro-preview",
-      "name": "Gemini 3.1 Pro Preview ($2/$12)",
+      "id": "x-ai/grok-4.7",
+      "name": "Grok 4.7 ($2/$6)",
       "provider": "Pro"
     },
     {
-      "id": "anthropic/claude-sonnet-5",
-      "name": "Claude Sonnet 5 ($2/$10)",
+      "id": "anthropic/claude-sonnet-5.5",
+      "name": "Claude Sonnet 5.5 ($2/$10)",
       "provider": "Pro"
     },
     {
-      "id": "openai/gpt-5.2",
-      "name": "GPT-5.2 ($1.75/$14)",
+      "id": "openai/gpt-6.2-sol",
+      "name": "GPT-6.2 Sol ($2/$10)",
       "provider": "Pro"
     }
   ],
