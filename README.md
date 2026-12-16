@@ -111,6 +111,12 @@ No API key, no account, and the text never leaves your computer.
 
 We have not yet compared the scores from open models with the cloud ones. Speed depends on the hardware. On a laptop with a 12 GB graphics card, Gemma 4 12B in LM Studio scored 3 scales in 5 seconds and wrote the personality description in 80 seconds. Without a graphics card expect several minutes.
 
+### Big Five without AI
+
+The «Велика п'ятірка без ШІ» (Big Five without AI) button under the text box needs no model and no key. The browser counts Ukrainian word stems, phrases and speech patterns for each of the five traits («I» versus «we», hedges, filler words, politeness, structure words, verb aspect, vocabulary diversity) and turns them into scores from 1 to 10. The text stays on your computer. It needs at least 50 words and reads only Ukrainian.
+
+We checked it on 59 public Ukrainian interviews: the two halves of one conversation rank the same person similarly (rank correlation 0.72 for Extraversion, 0.35–0.49 for the other traits). The scores bunch together: most people get 4–5 for Openness, and Neuroticism rarely goes above 4. The result shows which words a person chooses and puts them on a 1–10 scale. It is not a psychological test.
+
 ## Tech stack
 
 - Backend: Python 3.11, Flask, SQLite
@@ -302,6 +308,12 @@ python server.py
 
 Бали відкритих моделей ми ще не порівнювали з хмарними. Швидкість залежить від заліза. На ноутбуці з відеокартою на 12 ГБ Gemma 4 12B у LM Studio оцінила 3 шкали за 5 секунд, а опис особистості написала за 80 секунд. Без відеокарти розраховуйте на кілька хвилин.
 
+### Велика п'ятірка без ШІ
+
+Кнопка «Велика п'ятірка без ШІ» під полем тексту працює без моделі й ключа. Браузер рахує українські основи слів, фрази й особливості мовлення для кожної з п'яти рис («я» проти «ми», хеджі, слова-паразити, ввічливість, структурні слова, вид дієслів, різноманітність словника) і переводить їх у бали від 1 до 10. Текст не залишає комп'ютер. Потрібно щонайменше 50 слів, і лише українською.
+
+Ми перевірили її на 59 публічних інтерв'ю українською: у двох половинах однієї розмови людина отримує схоже місце серед інших (рангова кореляція 0,72 для Екстраверсії, 0,35–0,49 для решти рис). Бали скупчуються: більшість людей отримує 4–5 за Відкритість, а Нейротизм рідко буває вищим за 4. Результат показує, які слова людина обирає, і ставить їх на шкалу 1–10. Психологічним тестом він не є.
+
 ## Технічний стек
 
 - Backend: Python 3.11, Flask, SQLite
@@ -380,6 +392,9 @@ LITI отримав відзнаку «Технологічне рішення �
 Код: [MIT](LICENSE). Описи маркерів і дослідницькі матеріали будуть опубліковані під CC BY 4.0.
 
 ## Changelog
+
+### v1.4.0 (2026-12-16)
+- Кнопка «Велика п'ятірка без ШІ» під блоком «Текст для аналізу»: п'ять рис за словником і будовою мовлення, рахує браузер, модель і ключ не потрібні. Вікно з радаром, копіюванням і PDF. Алгоритм перенесено без змін з LITI SaaS
 
 ### v1.3.4 (2026-12-16)
 - Форма аналізу: «Інформація про особу, яку аналізуємо» замість «Інформація про кандидата», поля «Ім'я» і «Прізвище», «Текст для аналізу» замість «Транскрипт інтерв'ю». Інструкції для моделі не змінено

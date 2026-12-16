@@ -1478,6 +1478,101 @@
                 gap: 4px;
             }
         }
+        /* ═══ Big Five Modal ═══ */
+        .bigfive-radar-container {
+            display: flex;
+            justify-content: center;
+            margin: 24px 0;
+        }
+        .bigfive-radar-container svg {
+            width: 100%;
+            max-width: 420px;
+            height: auto;
+        }
+        .bigfive-scores {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin: 24px 0;
+        }
+        .bigfive-score-item {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .bigfive-score-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .bigfive-score-label {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        .bigfive-score-value {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+        .bigfive-score-bar {
+            height: 8px;
+            background: var(--bg-tertiary);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        .bigfive-score-fill {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 1s ease;
+        }
+        .bigfive-score-fill.high {
+            background: linear-gradient(90deg, #6ee7b7, #34d399);
+        }
+        .bigfive-score-fill.medium {
+            background: linear-gradient(90deg, #450672, #8F2DFF);
+        }
+        .bigfive-score-fill.low {
+            background: linear-gradient(90deg, #c4b5fd, #a78bfa);
+        }
+        .bigfive-score-level {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+        .bigfive-dominant {
+            display: inline-block;
+            background: rgba(16, 185, 129, 0.15);
+            color: #34d399;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 6px;
+            margin-left: 8px;
+        }
+        .bigfive-interpretation {
+            margin-top: 24px;
+            padding: 20px;
+            background: var(--bg-tertiary);
+            border-radius: 12px;
+            line-height: 1.7;
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+        .bigfive-interpretation h4 {
+            color: var(--text-primary);
+            margin: 0 0 8px;
+            font-size: 15px;
+        }
+
+        @media (max-width: 768px) {
+            .bigfive-radar-container svg { width: 100%; max-width: 380px; }
+        }
+        @media (max-width: 420px) {
+            /* На вузькому екрані підписи всередині діаграми стають нечитабельними
+               (SVG масштабується разом із текстом). Назви й бали й так є списком
+               одразу під діаграмою, тому лишаємо саму фігуру. */
+            .bigfive-radar-container svg text { display: none; }
+        }
     </style>
     <!-- Libraries for file parsing -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
@@ -1623,6 +1718,17 @@
                         <span id="fileName"></span>
                         <button type="button" onclick="clearFile()" style="float: right; background: none; border: none; color: var(--text-muted); cursor: pointer;" aria-label="Видалити файл транскрипту">✕</button>
                     </div>
+                </div>
+
+                <div style="margin-top: 16px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+                    <button type="button" class="btn btn-secondary" onclick="startBigFiveAnalysis()" id="bigFiveBtn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 18px; height: 18px;">
+                            <path d="M12 2a7 7 0 017 7c0 2.5-1.5 4.5-3 6l-1 1.5V19a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2.5L8 15c-1.5-1.5-3-3.5-3-6a7 7 0 017-7z"/>
+                            <line x1="10" y1="22" x2="14" y2="22"/>
+                        </svg>
+                        Велика п'ятірка без ШІ
+                    </button>
+                    <span class="form-hint" style="margin: 0;">Рахує браузер за словником і будовою мовлення, модель не потрібна. Лише для українського тексту.</span>
                 </div>
             </div>
 
@@ -2206,6 +2312,52 @@ Return ONLY JSON without any additional text.</textarea>
                     Експорт PDF
                 </button>
                 <button type="button" class="btn btn-primary" onclick="copyPersonalityDescription()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 16px; height: 16px;">
+                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                        <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+                    </svg>
+                    Копіювати
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Big Five Modal -->
+    <div class="modal-overlay" id="bigFiveModal">
+        <div class="modal modal-lg">
+            <div class="modal-header">
+                <h3 class="modal-title">Аналіз Великої П'ятірки (Big Five)</h3>
+                <button type="button" class="modal-close" onclick="closeBigFiveModal()" aria-label="Закрити вікно">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 18px; height: 18px;">
+                        <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+            <div id="bigFiveLoading" style="display: none; text-align: center; padding: 40px;">
+                <div class="processing-spinner" style="margin: 0 auto 16px;"></div>
+                <p style="color: var(--text-secondary);">Аналізуємо лексичні маркери Big Five...</p>
+            </div>
+            <div id="bigFiveResults" style="display: none;">
+                <div class="bigfive-radar-container" id="bigFiveRadar"></div>
+                <div class="bigfive-scores" id="bigFiveScores"></div>
+                <div class="bigfive-interpretation" id="bigFiveInterpretation" style="display: none;"></div>
+            </div>
+            <div id="bigFiveError" style="display: none; text-align: center; padding: 40px;">
+                <p style="color: var(--danger); font-size: 16px; font-weight: 600;">Помилка аналiзу</p>
+                <p id="bigFiveErrorText" style="color: var(--text-muted); margin-top: 8px;"></p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" onclick="closeBigFiveModal()">Закрити</button>
+                <button type="button" class="btn btn-secondary" id="bigFiveExportBtn" onclick="exportBigFiveToPDF()" style="display: none;">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 16px; height: 16px;">
+                        <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                        <polyline points="14,2 14,8 20,8"/>
+                        <line x1="16" y1="13" x2="8" y2="13"/>
+                        <line x1="16" y1="17" x2="8" y2="17"/>
+                    </svg>
+                    Експорт PDF
+                </button>
+                <button type="button" class="btn btn-primary" id="bigFiveCopyBtn" onclick="copyBigFiveResults()" style="display: none;">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 16px; height: 16px;">
                         <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
                         <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
@@ -5041,6 +5193,964 @@ Demo Candidate демонструє збалансований психолог�
 
         // Initialize app - load from server
         initApp();
+        // Big Five Analysis (algorithmic, based on BIG_FIVE_ALGORITHM.md)
+        // ═══════════════════════════════════════════════════
+
+        let currentBigFiveResult = null;
+
+
+        // Ukrainian lexical markers for Big Five traits (broadened stems)
+        // Based on: psycholinguistic_analyzer.py regex patterns + research document
+        // Stems: word.startsWith(stem) — broader to catch more morphological forms
+        // Exact: word === exact — precise word matching
+        // Phrases: text.indexOf(phrase) — multi-word expressions
+        const BIG_FIVE_MARKERS = {
+            openness: {
+                stems: ['іде', 'концепц', 'теор', 'філософ', 'творч', 'креатив', 'інновац',
+                    'експеримент', 'дослід', 'аналіз', 'аналіт', 'уяв', 'мистецтв',
+                    'культур', 'абстракц', 'цікав', 'пізна', 'вивча', 'освіт', 'інтелект',
+                    'розвит', 'перспектив', 'гіпотез', 'парадигм', 'стратег', 'технолог',
+                    'методолог', 'альтернатив', 'нестандартн', 'оригінальн', 'новатор',
+                    'винахід', 'нетрадиційн', 'ерудиц', 'метафор', 'синтез'],
+                exact: ['цікаво', 'навчання', 'уявіть', 'новизна'],
+                phrases: []
+            },
+            conscientiousness: {
+                stems: ['план', 'організац', 'організов', 'порядк', 'дисциплін', 'відповідальн',
+                    "обов'язк", 'графік', 'дедлайн', 'виконан', 'виконув', 'контрол', 'перевірк',
+                    'точн', 'систем', 'структур', 'завдан', 'задач', 'метод',
+                    'ефективн', 'продуктивн', 'результат', 'робот', 'прац',
+                    'зобов', 'цілеспрямован', 'пріоритет', 'розклад', 'акуратн',
+                    'старанн', 'ретельн', 'оптимізац', 'стандарт', 'якіст',
+                    'критері', 'показник', 'моніторинг', 'звітн', 'досяг',
+                    'покращ', 'поліпш', 'вдосконал', 'впровадж'],
+                exact: ['порядок', "обов'язок", 'мета', 'ціль', 'цілі', 'вчасно', 'своєчасно',
+                    'повинен', 'повинна', 'необхідно', 'мушу', 'слід', 'треба', 'отже'],
+                phrases: ['по-перше', 'по-друге', 'по-третє', 'в результаті']
+            },
+            extraversion: {
+                stems: ['енергі', 'активн', 'спілкуван', 'спілкува', 'зустріч', 'вечірк', 'компані',
+                    'розваг', 'веселощ', 'ентузіазм', 'захоплен', 'емоці', 'сміх',
+                    'щаслив', 'радіст', 'команд', 'наш', 'люд', 'колег', 'друз',
+                    'спільн', 'весел', 'чудов', 'обговорен', 'презентац', 'виступ',
+                    'лідер', 'ініціатив', 'натхнен', 'оптиміст', 'дружн', 'взаємоді',
+                    'партнер', 'товарис'],
+                exact: ['разом', 'ми', 'нас', 'нам', 'класно', 'круто', 'супер'],
+                phrases: []
+            },
+            agreeableness: {
+                stems: ['допомог', 'допомага', 'співпрац', 'довір', 'розумі', 'підтрим',
+                    'турбот', 'турбу', 'чуйн', 'добр', 'ввічлив', 'гармоні', 'злагод',
+                    'компроміс', 'взаємодопомог', 'любл', 'друж', 'вдячн', 'подяк',
+                    'піклу', 'щир', 'погодж', 'згод', 'толерант', 'поваж',
+                    'тактовн', 'делікатн', 'чемн', 'співчут', 'емпат', 'порозумін', 'ласк',
+                    'чесн', 'порядн', 'вислуха', 'справедлив', 'стосунк', 'взаєморозумін',
+                    'прощ', 'вибач', 'терпим', 'терплячі', 'ввічлив', 'лояльн'],
+                exact: ['люблю', 'дякую', 'звичайно', 'розумію', 'погоджуюсь', 'згоден', 'згодна',
+                    'перепрошую', 'вибачте', 'прошу', 'дозвольте'],
+                phrases: ['будь ласка', 'без сумніву', 'саме так', 'радий допомогти',
+                    'мені приємно', 'дуже дякую', 'з радістю', 'із задоволенням',
+                    'спільну мову', 'обидві сторони', 'знайти компроміс']
+            },
+            neuroticism: {
+                stems: ['тривог', 'стрес', 'хвилю', 'страх', 'невпевнен', 'сумнів',
+                    'переживан', 'напруг', 'занепокоєн', 'нервов', 'нервуван',
+                    'дратівлив', 'розчаруван', 'невдач', 'помилк', 'втом',
+                    'безнадій', 'відчай', 'песиміст', 'депрес', 'пригнічен',
+                    'обурен', 'дискомфорт', 'невдовол'],
+                exact: ['погано', 'хвилююся', 'боюся', 'нервує', 'переживаю', 'сумніваюсь',
+                    'жахливо', 'страшно', 'сумно', 'жаль', 'гірко'],
+                phrases: ['не знаю', 'не впевнен', 'не можу', 'не виходить', 'мені важко']
+            }
+        };
+
+        // Enhanced psycholinguistic signals (from psycholinguistic_analyzer.py + research)
+        // Based on: Pennebaker et al., 2006 — personality and word use analysis
+        const BIG_FIVE_ENHANCED_SIGNALS = {
+            // Self-reference pronouns
+            i_pronouns: ['я', 'мене', 'мені', 'мною', 'мій', 'моя', 'моє', 'моєї', 'моєму', 'моїм', 'моїх', 'моїми', 'мого'],
+            we_pronouns: ['ми', 'нас', 'нам', 'нами', 'наш', 'наша', 'наше', 'наші', 'нашим', 'наших', 'нашими', 'нашого', 'нашому', 'нашої'],
+            // Hedging markers (uncertainty — correlates with neuroticism; exact match: adverbs)
+            hedges: ['можливо', 'напевно', 'здається', 'мабуть', 'ніби', 'наче', 'ймовірно', 'певно', 'начебто', 'десь', 'приблизно', 'орієнтовно'],
+            hedge_phrases: ['як мені здається', 'на мою думку', 'я гадаю', 'я думаю', 'може бути', 'в принципі'],
+            // Positive emotion STEMS (extraversion signal; stem match for declension)
+            positive_emotion_stems: ['раді', 'натхнен', 'чудов', 'прекрасн', 'задоволен', 'щаст', 'щаслив',
+                'гарн', 'позитивн', 'приємн', 'вдячн', 'захоплен', 'подобаєт', 'подобалос',
+                'весел', 'мотиву', 'ентузіазм', 'оптиміст', 'залюбки', 'класно', 'круто'],
+            // Negative emotion STEMS (neuroticism signal)
+            negative_emotion_stems: ['поган', 'жахлив', 'страшн', 'сумн', 'тривожн', 'гірк',
+                'злост', 'злі', 'обурен', 'розчаруван', 'нудн', 'жаль', 'горе', 'біда'],
+            // Disfluency markers (filler words — neuroticism signal; exact match: short words)
+            disfluency: ['ну', 'ем', 'от', 'типу'],
+            disfluency_phrases: ['як би', 'ну от'],
+            // Agreement STEMS (agreeableness — from AGREEMENT_SIGNALS_UK)
+            agreement_stems: ['розумі', 'погоджу', 'згод', 'підтриму'],
+            agreement_exact: ['звичайно', 'авжеж', 'безперечно', 'безумовно', 'правильно', 'справді'],
+            agreement_phrases: ['так-так', 'без сумніву', 'саме так', 'це правда', 'абсолютно вірно', 'я згоден', 'я згодна'],
+            // Structure markers (conscientiousness — from STRUCTURE_MARKERS_UK)
+            structure_phrases: ['по-перше', 'по-друге', 'по-третє', 'в результаті', 'підсумовуючи',
+                'насамперед', 'наступний крок', 'в підсумку', 'таким чином', 'загалом'],
+            structure_words: ['отже', 'зазвичай', 'також'],
+            // Obligation modals (conscientiousness — from BF5_OBLIGATION_UK; stem match)
+            obligation_stems: ['повинн', 'необхідн', 'мушу', 'потрібн'],
+            obligation_exact: ['слід', 'треба'],
+            // Social interaction STEMS (extraversion — from SOCIAL_INTERACTION_UK)
+            social_stems: ['команд', 'колег', 'друз', 'спілкуван', 'зустріч', 'обговорен', 'співпрац',
+                'партнер', 'товариш', 'спеціаліст', 'людьм', 'людей', 'людям',
+                'організував', 'організуєм', 'координуєм', 'координуват', 'семінар'],
+            social_exact: ['разом', 'спільно'],
+            // Intellectual curiosity STEMS (openness — from INTELLECTUAL_CURIOSITY_UK)
+            intellectual_stems: ['цікав', 'дослідж', 'гіпотез', 'концепці', 'парадигм', 'теорі',
+                'аналіз', 'синтез', 'абстракці', 'філософ', 'метафор', 'інноваці',
+                'методолог', 'інструмент', 'вивча', 'розвива'],
+            // Negative expressions STEMS (neuroticism — from NEGATIVE_EXPRESSIONS_UK)
+            negative_expr_stems: ['хвилю', 'нервув', 'нервує', 'переживал', 'переживаю', 'сумнів', 'дратує', 'стресу', 'напруж'],
+            negative_expr_exact: ['боюся', 'боюсь'],
+            negative_phrases: ['не знаю', 'не впевнений', 'не впевнена', 'не можу'],
+            // Politeness STEMS (agreeableness — from research document)
+            politeness_stems: ['дякую', 'дякуємо', 'вибач', 'перепрош', 'дозволь'],
+            politeness_exact: ['прошу'],
+            politeness_phrases: ['будь ласка', 'дуже дякую', 'щиро дякую', 'прошу вибачення', 'вам дякую'],
+            // Achievement stems (conscientiousness — promotion focus proxy)
+            achievement_stems: ['досяг', 'завершив', 'завершен', 'виконав', 'виконан', 'реалізував', 'реалізован',
+                'здійсн', 'побудував', 'створив', 'створен', 'вирішив', 'вирішен', 'закінчив',
+                'впровадив', 'впровадж', 'налагодив', 'покращ', 'поліпш', 'вдосконал', 'оптимізував', 'забезпеч']
+        };
+
+        // Subordinating conjunctions — syntactic complexity signal for Openness
+        // Source: LITI2 psycholinguistic_analyzer.py lines 7879-7944
+        const SUBORDINATORS = {
+            words: ['що', 'якщо', 'бо', 'оскільки', 'хоча', 'щоб', 'коли', 'поки', 'доки', 'наче', 'ніби', 'мов'],
+            phrases: ['тому що', 'через те що', 'для того щоб', 'після того як', 'в той час як', 'незважаючи на те', 'у зв\'язку з тим', 'завдяки тому що', 'перед тим як', 'з тих пір як']
+        };
+
+        // Abstract nouns — conceptual thinking signal for Openness
+        // Source: LITI2 extract_abstract_density lines 6594-6650
+        const ABSTRACT_NOUNS = new Set([
+            'ідея', 'концепція', 'теорія', 'принцип', 'стратегія', 'метод', 'підхід', 'система',
+            'модель', 'логіка', 'аналогія', 'гіпотеза', 'висновок', 'аргумент', 'свобода',
+            'справедливість', 'цінність', 'мудрість', 'інтуїція', 'перспектива', 'парадигма',
+            'інтерпретація', 'рефлексія', 'абстракція', 'філософія', 'методологія', 'критерій',
+            'феномен', 'синтез', 'аналіз', 'контекст', 'дискурс', 'наратив', 'когніція',
+            'евристика', 'інтелект', 'ерудиція', 'компетенція', 'креативність', 'інновація',
+            'трансформація', 'еволюція', 'прогрес', 'тенденція', 'динаміка', 'потенціал',
+            'баланс', 'гармонія', 'конфлікт', 'консенсус', 'компроміс', 'кореляція',
+            'інтеграція', 'диференціація', 'концентрація', 'мотивація', 'адаптація',
+            'оптимізація', 'візуалізація', 'комунікація', 'менторство', 'лідерство',
+            'партнерство', 'співпраця', 'взаємодія', 'відповідальність', 'автономія',
+            'ефективність', 'продуктивність', 'якість', 'пріоритет', 'альтернатива',
+            'рішення', 'проблематика', 'специфіка', 'нюанс', 'аспект', 'вимір',
+            'категорія', 'структура', 'ієрархія', 'процес'
+        ]);
+
+        // Perfective verbs (доконаний вид) — completed actions signal (Conscientiousness)
+        // Source: LITI2 extract_verb_aspect (psycholinguistic_analyzer.py lines 6220-6309)
+        const PERFECTIVE_VERBS = new Set([
+            'зробив', 'зробила', 'виконав', 'виконала', 'завершив', 'завершила',
+            'закінчив', 'закінчила', 'реалізував', 'реалізувала', 'впровадив', 'впровадила',
+            'досягнув', 'досягла', 'досяг', 'здійснив', 'здійснила',
+            'організував', 'організувала', 'спланував', 'спланувала', 'розробив', 'розробила',
+            'створив', 'створила', 'побудував', 'побудувала', 'налагодив', 'налагодила',
+            'запустив', 'запустила', 'забезпечив', 'забезпечила', 'встановив', 'встановила',
+            'покращив', 'покращила', 'оптимізував', 'оптимізувала', 'вдосконалив', 'вдосконалила',
+            'модернізував', 'модернізувала', 'автоматизував', 'автоматизувала',
+            'вирішив', 'вирішила', 'усунув', 'усунула', 'виправив', 'виправила', 'подолав', 'подолала',
+            'повідомив', 'повідомила', 'погодив', 'погодила', 'затвердив', 'затвердила',
+            'підписав', 'підписала', 'презентував', 'презентувала',
+            'вивчив', 'вивчила', 'опанував', 'опанувала', 'пройшов', 'пройшла',
+            'отримав', 'отримала', 'здобув', 'здобула',
+            'перевірив', 'перевірила', 'протестував', 'протестувала',
+            'проаналізував', 'проаналізувала', 'оцінив', 'оцінила'
+        ]);
+
+        // Imperfective verbs (недоконаний вид) — process verbs for ratio calculation
+        const IMPERFECTIVE_VERBS = new Set([
+            'роблю', 'робимо', 'працюю', 'працюємо', 'виконую', 'виконуємо',
+            'планую', 'плануємо', 'організовую', 'організовуємо',
+            'розробляю', 'розробляємо', 'створюю', 'створюємо',
+            'аналізую', 'аналізуємо', 'досліджую', 'досліджуємо',
+            'вивчаю', 'вивчаємо', 'покращую', 'покращуємо',
+            'оптимізую', 'оптимізуємо', 'контролюю', 'контролюємо',
+            'перевіряю', 'перевіряємо', 'координую', 'координуємо',
+            'намагаюся', 'намагаємося', 'прагну', 'прагнемо'
+        ]);
+
+        const SOFTENING_PHRASES = [
+            'я б запропонував', 'я б запропонувала', 'я б порадив', 'я б порадила',
+            'можна було б', 'було б добре', 'було б чудово', 'було б непогано',
+            'може спробуємо', 'можемо спробувати', 'як вам ідея', 'як щодо',
+            'якщо не заперечуєте', 'якщо дозволите', 'дозвольте запропонувати',
+            'чи не могли б', 'чи могли б ви', 'будь ласка розгляньте',
+            'варто розглянути', 'можливо варто', 'є сенс', 'має сенс',
+            'на мій погляд', 'з моєї точки зору',
+            'з одного боку', 'з іншого боку', 'водночас', 'разом з тим',
+            'не виключаю', 'припускаю що', 'цілком можливо що'
+        ];
+
+        // Description templates per trait per level
+        const BIG_FIVE_DESCRIPTIONS = {
+            openness: {
+                high: 'Висока інтелектуальна допитливість, потяг до нових ідей та креативних рішень.',
+                moderate: 'Помірна відкритість до нових ідей, баланс між інновацією та практичністю.',
+                low: 'Прагматичний підхід, орієнтація на перевірені методи та практичні рішення.'
+            },
+            conscientiousness: {
+                high: 'Високий рівень організованості, дисципліни та відповідальності.',
+                moderate: 'Помірна організованість, здатність балансувати між плановістю та гнучкістю.',
+                low: 'Гнучкий підхід до планування, адаптивність у робочих процесах.'
+            },
+            extraversion: {
+                high: 'Виражена соціальна активність, командна орієнтація та енергійність.',
+                moderate: 'Збалансоване поєднання соціальної активності та самостійної роботи.',
+                low: 'Орієнтація на самостійну роботу, вдумливість та аналітичний підхід.'
+            },
+            agreeableness: {
+                high: 'Висока емпатія, орієнтація на співпрацю та підтримку колег.',
+                moderate: 'Помірна доброзичливість, здатність поєднувати кооперацію з асертивністю.',
+                low: 'Незалежний стиль роботи, орієнтація на результат та самостійність.'
+            },
+            neuroticism: {
+                high: 'Підвищена емоційна чутливість, схильність до переживань та стресу.',
+                moderate: 'Помірна емоційна реактивність, нормальний рівень стресостійкості.',
+                low: 'Висока емоційна стабільність та стресостійкість.'
+            }
+        };
+
+        /**
+         * Measure of Textual Lexical Diversity (MTLD).
+         * Bidirectional TTR-based algorithm from McCarthy & Jarvis (2010).
+         * Adapted from LITI2 psycholinguistic_analyzer.py.
+         * Returns higher values for richer vocabulary (typical range: 20-150+).
+         */
+        function calculateMTLD(words, threshold) {
+            threshold = threshold || 0.72;
+            if (words.length < 10) return words.length;
+            function mtldPass(tokens) {
+                var factors = 0, start = 0;
+                for (var i = 1; i <= tokens.length; i++) {
+                    var segment = tokens.slice(start, i);
+                    var unique = {};
+                    for (var j = 0; j < segment.length; j++) unique[segment[j]] = true;
+                    var ttr = Object.keys(unique).length / segment.length;
+                    if (ttr <= threshold) { factors++; start = i; }
+                }
+                if (start < tokens.length) {
+                    var remainder = tokens.slice(start);
+                    var remUnique = {};
+                    for (var j = 0; j < remainder.length; j++) remUnique[remainder[j]] = true;
+                    var remTtr = Object.keys(remUnique).length / remainder.length;
+                    if (remTtr < 1) factors += (1 - remTtr) / (1 - threshold);
+                }
+                return factors > 0 ? tokens.length / factors : tokens.length;
+            }
+            var forward = mtldPass(words);
+            var reversed = words.slice().reverse();
+            var backward = mtldPass(reversed);
+            return (forward + backward) / 2;
+        }
+
+        /**
+         * Enhanced Big Five analysis via composite psycholinguistic formulas.
+         * Adapted from extract_big_five_enhanced() in psycholinguistic_analyzer.py.
+         * Combines lexical markers (Level 1) with discourse signals (Level 2):
+         *   - I/We pronoun ratio (self-reference)
+         *   - Hedging markers (uncertainty)
+         *   - Positive/negative emotions
+         *   - Agreement signals, politeness
+         *   - Structure markers, obligation modals
+         *   - Vocabulary diversity (MTLD), subordination index, abstract noun density
+         * Scale: 1-10 (converted from 0-100 composite scores)
+         */
+        function analyzeBigFiveText(text) {
+            const lower = text.toLowerCase();
+            const words = lower.match(/[а-яіїєґ'ʼ]+/g) || [];
+            const wordCount = words.length;
+
+            if (wordCount < 10) return null;
+
+            // ── Step 1: Count lexical markers per trait ──
+            const rawCounts = {};
+            for (const [trait, markers] of Object.entries(BIG_FIVE_MARKERS)) {
+                let count = 0;
+                for (const word of words) {
+                    if (word.length < 2) continue;
+                    if (markers.exact && markers.exact.includes(word)) { count++; continue; }
+                    if (markers.stems && markers.stems.some(stem => word.startsWith(stem))) count++;
+                }
+                if (markers.phrases && markers.phrases.length > 0) {
+                    for (const phrase of markers.phrases) {
+                        let idx = 0;
+                        while ((idx = lower.indexOf(phrase, idx)) !== -1) { count++; idx += phrase.length; }
+                    }
+                }
+                rawCounts[trait] = count;
+            }
+
+            // ── Step 2: Count Enhanced signals ──
+            const sig = BIG_FIVE_ENHANCED_SIGNALS;
+
+            function countWords(list) {
+                let c = 0;
+                for (const w of words) { if (list.includes(w)) c++; }
+                return c;
+            }
+            function countStems(stems) {
+                let c = 0;
+                for (const w of words) { if (stems.some(s => w.startsWith(s))) c++; }
+                return c;
+            }
+            function countStemsAndExact(stems, exact) {
+                let c = 0;
+                for (const w of words) {
+                    if ((exact && exact.includes(w)) || (stems && stems.some(s => w.startsWith(s)))) c++;
+                }
+                return c;
+            }
+            function countPhrases(list) {
+                let c = 0;
+                for (const phrase of list) {
+                    let idx = 0;
+                    while ((idx = lower.indexOf(phrase, idx)) !== -1) { c++; idx += phrase.length; }
+                }
+                return c;
+            }
+            function perK(count) { return (count / wordCount) * 1000; }
+            // Adaptive dampening: sqrt for short texts (noisy density), milder for long texts (stable density).
+            // Short (<500w): exponent=0.5 (sqrt), compresses noise.
+            // Long (>5000w): exponent=0.75, preserves real differences in rich data.
+            function sqrtD(count) {
+                const density = perK(count);
+                if (wordCount <= 500) return Math.pow(density, 0.5);
+                if (wordCount >= 5000) return Math.pow(density, 0.75);
+                // Smooth transition 500-5000 words
+                const t = (wordCount - 500) / 4500;
+                return Math.pow(density, 0.5 + t * 0.25);
+            }
+
+            // Self-reference (Pennebaker: I-focus → neuroticism; We-focus → extraversion/agreeableness)
+            const i_count = countWords(sig.i_pronouns);
+            const we_count = countWords(sig.we_pronouns);
+            const pronoun_total = Math.max(1, i_count + we_count);
+            const i_ratio = (i_count / pronoun_total) * 10;   // 0-10 scale relative to all pronouns
+            const we_ratio = (we_count / pronoun_total) * 10;
+
+            // Hedging (uncertainty → neuroticism)
+            const hedge_count = countWords(sig.hedges) + countPhrases(sig.hedge_phrases);
+            const booster_count = words.filter(w => ['безумовно','однозначно','абсолютно','точно','впевнений','переконаний','гарантую','обов\'язково'].includes(w)).length;
+            const certainty_total = Math.max(1, hedge_count + booster_count);
+            const hedge_ratio = (hedge_count / certainty_total) * 10; // 0-10 scale hedge vs certainty
+
+            // Emotions (stem match for declined adjectives/nouns)
+            const positive_count = countStems(sig.positive_emotion_stems);
+            const negative_emotion_count = countStems(sig.negative_emotion_stems);
+            const positive_emotion = Math.min(100, sqrtD(positive_count) * 12);
+
+            // Disfluency (filler words — exact match for short words)
+            const disfluency_count = countWords(sig.disfluency) + countPhrases(sig.disfluency_phrases);
+            const disfluency_intensity = Math.min(100, sqrtD(disfluency_count) * 8);
+
+            // Agreement (stems + exact + phrases)
+            const agreement_count = countStemsAndExact(sig.agreement_stems, sig.agreement_exact) + countPhrases(sig.agreement_phrases);
+
+            // Structure markers (exact words + phrases)
+            const structure_count = countWords(sig.structure_words) + countPhrases(sig.structure_phrases);
+
+            // Obligation modals (stems + exact)
+            const obligation_count = countStemsAndExact(sig.obligation_stems, sig.obligation_exact);
+
+            // Social interaction (stems + exact)
+            const social_count = countStemsAndExact(sig.social_stems, sig.social_exact);
+
+            // Intellectual curiosity (stems)
+            const intellectual_count = countStems(sig.intellectual_stems);
+
+            // Negative expressions (stems + exact + phrases)
+            const negative_expr_count = countStemsAndExact(sig.negative_expr_stems, sig.negative_expr_exact) + countPhrases(sig.negative_phrases);
+
+            // Politeness (stems + exact + phrases)
+            const politeness_count = countStemsAndExact(sig.politeness_stems, sig.politeness_exact) + countPhrases(sig.politeness_phrases);
+            const politeness_score = Math.min(100, sqrtD(politeness_count) * 12);
+
+            // Vocabulary diversity — MTLD (openness signal; replaces TTR)
+            // MTLD is more robust than TTR for varying text lengths (McCarthy & Jarvis, 2010)
+            const wordsForTTR = words.filter(w => w.length >= 3);
+            const mtld_score = calculateMTLD(wordsForTTR);
+
+            // Sentence splitting (needed for subordination ratio)
+            const sentences = text.split(/[.!?]+/).filter(s => s.trim().length > 5);
+            const sentCount = Math.max(1, sentences.length);
+
+            // Subordination ratio (Openness — syntactic complexity from LITI2)
+            let subordination_count = 0;
+            for (const sw of SUBORDINATORS.words) {
+                for (const w of words) { if (w === sw) subordination_count++; }
+            }
+            for (const phrase of SUBORDINATORS.phrases) {
+                let idx = 0;
+                while ((idx = lower.indexOf(phrase, idx)) !== -1) { subordination_count++; idx += phrase.length; }
+            }
+            const commaCount = (text.match(/,/g) || []).length;
+            const totalClauses = Math.max(1, sentCount + commaCount);
+            const subordination_ratio = subordination_count / totalClauses;
+
+            // Abstract noun density (Openness — conceptual thinking from LITI2)
+            let abstract_count = 0;
+            for (const w of words) { if (ABSTRACT_NOUNS.has(w)) abstract_count++; }
+            const abstract_pct = (abstract_count / wordCount) * 100;
+
+            // Achievement stems — proxy for promotion focus (conscientiousness signal)
+            let achievement_count = 0;
+            for (const word of words) {
+                if (sig.achievement_stems.some(s => word.startsWith(s))) achievement_count++;
+            }
+            const promotion_score = Math.min(100, sqrtD(achievement_count) * 8);
+
+            // Perfective verb ratio (Conscientiousness — completed actions from LITI2 verb_aspect)
+            let perfective_count = 0, imperfective_count = 0;
+            for (const w of words) {
+                if (PERFECTIVE_VERBS.has(w)) perfective_count++;
+                else if (IMPERFECTIVE_VERBS.has(w)) imperfective_count++;
+            }
+            const total_detected_verbs = Math.max(1, perfective_count + imperfective_count);
+            const perfective_ratio = perfective_count / total_detected_verbs;
+
+            // Softening phrases (Agreeableness — diplomatic modal constructions from research)
+            let softening_count = 0;
+            for (const phrase of SOFTENING_PHRASES) {
+                let idx = 0;
+                while ((idx = lower.indexOf(phrase, idx)) !== -1) { softening_count++; idx += phrase.length; }
+            }
+            const softening_score = Math.min(100, sqrtD(softening_count) * 15);
+
+            // Average sentence length (Extraversion — research: extraverts use longer sentences)
+            const avgSentLen = wordCount / sentCount;
+
+            // ── Step 3: Enhanced composite formulas ──
+            // Uses sqrtD() (sqrt-dampened density) instead of perK() to prevent
+            // short-text inflation. Coefficients calibrated for 50-3000 word range.
+            // Each component contributes 5-25 points max; total target range 15-85.
+
+            const neuroticism_raw = Math.min(100, Math.max(0,
+                i_ratio * 0.8 +                         // self-focus (max ~8)
+                Math.max(0, 3 - we_ratio) * 1.5 +       // low we-usage (max ~4.5)
+                hedge_ratio * 1.5 +                      // uncertainty (max ~15)
+                disfluency_intensity * 0.08 +            // fillers (max ~8)
+                sqrtD(negative_expr_count) * 5 +         // neg expressions (max ~25)
+                sqrtD(negative_emotion_count) * 3 +      // neg emotions (max ~15)
+                sqrtD(rawCounts.neuroticism) * 2         // lexical markers (max ~17)
+            ));
+
+            const extraversion_raw = Math.min(100, Math.max(0,
+                sqrtD(social_count) * 5 +                // social words (max ~25)
+                positive_emotion * 0.2 +                 // positive emotions (max ~20)
+                we_ratio * 2 +                           // we-orientation (max ~20)
+                Math.max(0, 3 - i_ratio) * 1.5 +        // low self-focus (max ~4.5)
+                Math.min(15, Math.max(0, (avgSentLen - 8) * 1.5)) + // sentence length (max ~15)
+                sqrtD(rawCounts.extraversion) * 3        // lexical markers (max ~25)
+            ));
+
+            const mtld_normalized = Math.min(100, (mtld_score / 100) * 100);
+            const openness_raw = Math.min(100, Math.max(0,
+                mtld_normalized * 0.25 +                 // MTLD vocabulary diversity (replaces TTR)
+                abstract_pct * 0.25 +                    // abstract noun density (NEW from LITI2)
+                sqrtD(intellectual_count) * 4 +           // intellectual terms (keep)
+                subordination_ratio * 100 * 0.20 +       // subordination index (replaces sent_complexity)
+                sqrtD(rawCounts.openness) * 3            // lexical markers (keep)
+            ));
+
+            const agreeableness_raw = Math.min(100, Math.max(0,
+                politeness_score * 0.20 +                            // politeness (was 0.25)
+                sqrtD(agreement_count) * 5 +                         // agreement signals (was 6)
+                we_ratio * 1.5 +                                     // we-orientation (keep)
+                sqrtD(social_count) * 2 +                            // social cross-signal (keep)
+                Math.max(0, 15 - sqrtD(negative_expr_count) * 3) * 0.6 + // low negativity (keep)
+                softening_score * 0.15 +                             // softening phrases (NEW)
+                sqrtD(rawCounts.agreeableness) * 3.5                 // lexical markers (was 4)
+            ));
+
+            const perfective_score = perfective_ratio * 100;
+            const conscientiousness_raw = Math.min(100, Math.max(0,
+                sqrtD(structure_count) * 6 +              // structure markers (max ~25)
+                sqrtD(obligation_count) * 5 +             // obligation words (max ~20)
+                promotion_score * 0.2 +                  // achievement orientation (max ~20)
+                perfective_score * 0.15 +                // verb aspect: completed actions (max ~15)
+                sqrtD(rawCounts.conscientiousness) * 3   // lexical markers (max ~25)
+            ));
+
+            // ── Step 4: Convert to 1-10 scale ──
+            const rawScores = {
+                openness: openness_raw,
+                conscientiousness: conscientiousness_raw,
+                extraversion: extraversion_raw,
+                agreeableness: agreeableness_raw,
+                neuroticism: neuroticism_raw
+            };
+
+            const scores = {};
+            for (const [trait, raw] of Object.entries(rawScores)) {
+                scores[trait] = Math.max(1, Math.min(10, Math.round(raw / 10)));
+            }
+
+            // Dominant traits: top 2 with score > 3
+            const sorted = Object.entries(scores).sort((a, b) => b[1] - a[1]);
+            const dominant_traits = sorted.filter(([, v]) => v > 3).slice(0, 2).map(([k]) => k);
+
+            // Descriptions
+            const descriptions = {};
+            for (const [trait, score] of Object.entries(scores)) {
+                const level = score >= 7 ? 'high' : score >= 4 ? 'moderate' : 'low';
+                descriptions[trait] = BIG_FIVE_DESCRIPTIONS[trait][level];
+            }
+
+            // Interpretation
+            const traitNames = BIG_FIVE_TRAIT_NAMES;
+            const totalMarkers = Object.values(rawCounts).reduce((a, b) => a + b, 0);
+            const totalSignals = i_count + we_count + hedge_count + positive_count +
+                negative_emotion_count + agreement_count + structure_count + obligation_count +
+                social_count + intellectual_count + negative_expr_count + politeness_count +
+                softening_count;
+
+            let interpretation = `Психолінгвістичний аналіз тексту (${wordCount} слів, ${totalMarkers} лексичних маркерів, ${totalSignals} дискурсивних сигналів). `;
+            if (dominant_traits.length > 0) {
+                interpretation += `Домінантні риси: ${dominant_traits.map(t => traitNames[t]).join(' та ')}. `;
+            }
+            const emotionalStability = 11 - scores.neuroticism;
+            if (emotionalStability >= 7) {
+                interpretation += 'Висока емоційна стабільність. ';
+            } else if (emotionalStability < 4) {
+                interpretation += 'Знижена емоційна стабільність, рекомендується звернути увагу на стресостійкість. ';
+            }
+            if (scores.conscientiousness >= 7 && scores.agreeableness >= 5) {
+                interpretation += 'Профіль вказує на надійного командного гравця з високою організованістю.';
+            } else if (scores.openness >= 7) {
+                interpretation += 'Профіль вказує на креативну особистість з потягом до інновацій.';
+            } else if (scores.extraversion >= 7) {
+                interpretation += 'Профіль вказує на соціально активну особистість з лідерським потенціалом.';
+            } else if (scores.agreeableness >= 7) {
+                interpretation += 'Профіль вказує на кооперативну особистість з високим рівнем емпатії.';
+            }
+
+            // ── Confidence score: reliability indicator based on data quality ──
+            let confidence = 0;
+            if (wordCount >= 500) confidence += 40;
+            else if (wordCount >= 300) confidence += 30;
+            else if (wordCount >= 150) confidence += 20;
+            else if (wordCount >= 80) confidence += 10;
+            else confidence += 5;
+            confidence += Math.min(30, totalMarkers * 1.5);
+            const signalTypes = [
+                i_count > 0, we_count > 0, hedge_count > 0, positive_count > 0,
+                negative_emotion_count > 0, agreement_count > 0, structure_count > 0,
+                obligation_count > 0, social_count > 0, intellectual_count > 0,
+                negative_expr_count > 0, politeness_count > 0, softening_count > 0,
+                perfective_count > 0, abstract_count > 0, subordination_count > 0
+            ].filter(Boolean).length;
+            confidence += Math.min(30, signalTypes * 2);
+            confidence = Math.min(100, Math.round(confidence));
+            const confidenceLevel = confidence >= 70 ? 'висока' : confidence >= 45 ? 'середня' : 'низька';
+
+            return {
+                scores,
+                dominant_traits,
+                descriptions,
+                interpretation,
+                confidence,
+                confidenceLevel,
+                raw_counts: rawCounts,
+                raw_scores: rawScores,
+                word_count: wordCount,
+                total_markers: totalMarkers,
+                total_signals: totalSignals
+            };
+        }
+
+        function generateRadarSVG(scores) {
+            const cx = 250, cy = 200, maxR = 130;
+            const traits = [
+                { key: 'openness', label: 'Відкритість' },
+                { key: 'conscientiousness', label: 'Сумлінність' },
+                { key: 'extraversion', label: 'Екстраверсія' },
+                { key: 'agreeableness', label: 'Доброзичливість' },
+                { key: 'neuroticism', label: 'Нейротизм' }
+            ];
+            const n = traits.length;
+            const angleStep = (2 * Math.PI) / n;
+            const startAngle = -Math.PI / 2;
+
+            function polarToXY(angle, radius) {
+                return {
+                    x: cx + radius * Math.cos(angle),
+                    y: cy + radius * Math.sin(angle)
+                };
+            }
+
+            // 5 grid rings at 2/10, 4/10, 6/10, 8/10, 10/10
+            let gridLines = '';
+            for (let ring = 1; ring <= 5; ring++) {
+                const r = (ring / 5) * maxR;
+                let points = '';
+                for (let i = 0; i < n; i++) {
+                    const p = polarToXY(startAngle + i * angleStep, r);
+                    points += `${p.x},${p.y} `;
+                }
+                gridLines += `<polygon points="${points.trim()}" fill="none" stroke="rgba(139,92,246,0.15)" stroke-width="1"/>`;
+            }
+
+            let axisLines = '';
+            for (let i = 0; i < n; i++) {
+                const p = polarToXY(startAngle + i * angleStep, maxR);
+                axisLines += `<line x1="${cx}" y1="${cy}" x2="${p.x}" y2="${p.y}" stroke="rgba(139,92,246,0.2)" stroke-width="1"/>`;
+            }
+
+            // Data polygon — scale 1-10
+            let dataPoints = '';
+            for (let i = 0; i < n; i++) {
+                const val = Math.max(1, Math.min(10, scores[traits[i].key] || 1));
+                const r = (val / 10) * maxR;
+                const p = polarToXY(startAngle + i * angleStep, r);
+                dataPoints += `${p.x},${p.y} `;
+            }
+
+            // Labels with trait name + score
+            let labels = '';
+            const labelOffset = 28;
+            for (let i = 0; i < n; i++) {
+                const val = Math.max(1, Math.min(10, Math.round(scores[traits[i].key] || 1)));
+                const p = polarToXY(startAngle + i * angleStep, maxR + labelOffset);
+                const anchor = p.x < cx - 10 ? 'end' : p.x > cx + 10 ? 'start' : 'middle';
+                const dy = p.y < cy ? -4 : p.y > cy + 10 ? 12 : 4;
+                labels += `<text x="${p.x}" y="${p.y + dy}" text-anchor="${anchor}" fill="var(--text-secondary)" font-size="17" font-weight="600">${traits[i].label}</text>`;
+                labels += `<text x="${p.x}" y="${p.y + dy + 16}" text-anchor="${anchor}" fill="var(--accent-primary)" font-size="17" font-weight="700">${val}/10</text>`;
+            }
+
+            let dataCircles = '';
+            for (let i = 0; i < n; i++) {
+                const val = Math.max(1, Math.min(10, scores[traits[i].key] || 1));
+                const r = (val / 10) * maxR;
+                const p = polarToXY(startAngle + i * angleStep, r);
+                dataCircles += `<circle cx="${p.x}" cy="${p.y}" r="4" fill="#8b5cf6" stroke="#fff" stroke-width="1.5"/>`;
+            }
+
+            return `<svg viewBox="0 0 500 420" xmlns="http://www.w3.org/2000/svg">
+                ${gridLines}
+                ${axisLines}
+                <polygon points="${dataPoints.trim()}" fill="rgba(139,92,246,0.25)" stroke="#8b5cf6" stroke-width="2.5"/>
+                ${dataCircles}
+                ${labels}
+            </svg>`;
+        }
+
+        function getBigFiveTraitColor(score) {
+            if (score >= 7) return 'high';
+            if (score >= 4) return 'medium';
+            return 'low';
+        }
+
+        /** Показує шкали по мірі готовності — щоб очікування не було чорним екраном. */
+        function renderProgressList(list, results, currentName) {
+            const host = document.getElementById('progressList');
+            if (!host) return;
+            host.innerHTML = list.map(s => {
+                const key = s.name.toLowerCase().replace(/[^a-zа-яіїєґ]/g, '');
+                const done = results[key] !== undefined;
+                const now = s.name === currentName;
+                return `<div class="pl-row ${done ? 'done' : now ? 'now' : ''}">
+                    <span>${escapeHtml(s.name)}</span>
+                    <span class="pl-val">${done ? fmtScore(results[key]) + '/10' : now ? '…' : ''}</span></div>`;
+            }).join('');
+            const cur = host.querySelector('.pl-row.now');
+            if (cur) cur.scrollIntoView({ block: 'nearest' });
+        }
+
+        /** Оцінка часу, що лишився, за фактичною швидкістю вже порахованих шкал. */
+        function updateEta(startedAt, doneCount, total) {
+            const el = document.getElementById('progressEta');
+            if (!el) return;
+            if (doneCount < 1) { el.textContent = 'Зазвичай це займає до хвилини'; return; }
+            const perStep = (Date.now() - startedAt) / doneCount;
+            const left = Math.max(0, Math.round(perStep * (total - doneCount) / 1000));
+            el.textContent = left > 60
+                ? `Залишилось приблизно ${Math.ceil(left / 60)} хв`
+                : `Залишилось менше хвилини`;
+        }
+
+        /** Словесний рівень бала. Для темних шкал шкала дзеркальна: менше — краще. */
+        function bandLabel(score, inverted) {
+            const s = inverted ? 10 - score : score;
+            if (s >= 8) return inverted ? 'ознак майже немає' : 'помітно вище звичайного';
+            if (s >= 6) return inverted ? 'ознак мало' : 'вище звичайного';
+            if (s >= 4) return 'у межах звичайного';
+            if (s >= 2) return inverted ? 'ознаки помітні' : 'нижче звичайного';
+            return inverted ? 'ознаки виражені' : 'помітно нижче звичайного';
+        }
+
+        /** Колір бала: зелений — сильна сторона, бурштиновий — звернути увагу. */
+        function bandColor(score, inverted) {
+            const s = inverted ? 10 - score : score;
+            if (s >= 7) return 'var(--good)';
+            if (s >= 4) return 'var(--mid)';
+            return 'var(--attn)';
+        }
+
+        function getBigFiveTraitLevel(score) {
+            if (score >= 8) return 'Високий';
+            if (score >= 6) return 'Помірно високий';
+            if (score >= 4) return 'Помірний';
+            return 'Низький';
+        }
+
+        const BIG_FIVE_TRAIT_NAMES = {
+            openness: 'Відкритість досвіду',
+            conscientiousness: 'Сумлінність',
+            extraversion: 'Екстраверсія',
+            agreeableness: 'Доброзичливість',
+            neuroticism: 'Нейротизм'
+        };
+
+        function renderBigFiveResults(result) {
+            // Radar chart — all values are numeric (clamped 0-100 integers),
+            // labels are static Ukrainian trait names, safe for innerHTML
+            document.getElementById('bigFiveRadar').innerHTML = generateRadarSVG(result.scores);
+
+            // Score bars — all AI text escaped via escapeHtml()
+            const scoresEl = document.getElementById('bigFiveScores');
+            const traits = ['openness', 'conscientiousness', 'extraversion', 'agreeableness', 'neuroticism'];
+            const dominantSet = new Set(result.dominant_traits || []);
+
+            scoresEl.textContent = '';
+            for (const t of traits) {
+                const score = result.scores[t];
+                const colorClass = getBigFiveTraitColor(score);
+                const level = getBigFiveTraitLevel(score);
+                const desc = result.descriptions && result.descriptions[t] ? result.descriptions[t] : '';
+                const isDominant = dominantSet.has(t);
+
+                const item = document.createElement('div');
+                item.className = 'bigfive-score-item';
+
+                const header = document.createElement('div');
+                header.className = 'bigfive-score-header';
+
+                const labelSpan = document.createElement('span');
+                labelSpan.className = 'bigfive-score-label';
+                labelSpan.textContent = BIG_FIVE_TRAIT_NAMES[t];
+                if (isDominant) {
+                    const badge = document.createElement('span');
+                    badge.className = 'bigfive-dominant';
+                    badge.textContent = 'Домінантна';
+                    labelSpan.appendChild(badge);
+                }
+                header.appendChild(labelSpan);
+
+                const valueSpan = document.createElement('span');
+                valueSpan.className = 'bigfive-score-value';
+                valueSpan.textContent = `${score}/10 — ${level}`;
+                header.appendChild(valueSpan);
+
+                item.appendChild(header);
+
+                const bar = document.createElement('div');
+                bar.className = 'bigfive-score-bar';
+                const fill = document.createElement('div');
+                fill.className = `bigfive-score-fill ${colorClass}`;
+                fill.style.width = '0%';
+                fill.dataset.target = score * 10;
+                bar.appendChild(fill);
+                item.appendChild(bar);
+
+                if (desc) {
+                    const descEl = document.createElement('div');
+                    descEl.className = 'bigfive-score-level';
+                    descEl.textContent = desc;
+                    item.appendChild(descEl);
+                }
+
+                scoresEl.appendChild(item);
+            }
+
+            // Animate score bar fills
+            requestAnimationFrame(() => {
+                requestAnimationFrame(() => {
+                    scoresEl.querySelectorAll('.bigfive-score-fill').forEach(el => {
+                        el.style.width = el.dataset.target + '%';
+                    });
+                });
+            });
+
+            // Interpretation
+            const interpEl = document.getElementById('bigFiveInterpretation');
+            if (result.interpretation) {
+                interpEl.textContent = '';
+                const h4 = document.createElement('h4');
+                h4.textContent = 'Загальний висновок';
+                interpEl.appendChild(h4);
+                const p = document.createElement('p');
+                p.textContent = result.interpretation;
+                p.style.margin = '0';
+                interpEl.appendChild(p);
+
+                // Confidence indicator
+                if (typeof result.confidence === 'number') {
+                    const confColor = result.confidenceLevel === 'висока' ? '#4caf50' :
+                                      result.confidenceLevel === 'середня' ? '#ff9800' : '#f44336';
+                    const confDiv = document.createElement('div');
+                    confDiv.style.cssText = 'margin-top:12px;padding:8px 16px;border-radius:8px;display:flex;align-items:center;gap:8px;font-size:13px;flex-wrap:wrap;';
+                    confDiv.style.background = confColor + '15';
+                    confDiv.style.border = '1px solid ' + confColor + '30';
+
+                    const confLabel = document.createElement('span');
+                    confLabel.style.cssText = 'font-weight:600;';
+                    confLabel.style.color = confColor;
+                    confLabel.textContent = 'Впевненість: ' + result.confidence + '% (' + result.confidenceLevel + ')';
+                    confDiv.appendChild(confLabel);
+
+                    const sep = document.createElement('span');
+                    sep.style.color = '#888';
+                    sep.textContent = '|';
+                    confDiv.appendChild(sep);
+
+                    const stats = document.createElement('span');
+                    stats.style.color = '#999';
+                    stats.textContent = (result.word_count || 0) + ' слів, ' + (result.total_markers || 0) + ' маркерів, ' + (result.total_signals || 0) + ' сигналів';
+                    confDiv.appendChild(stats);
+
+                    interpEl.appendChild(confDiv);
+                }
+
+                interpEl.style.display = 'block';
+            } else {
+                interpEl.style.display = 'none';
+            }
+        }
+
+        function getTranscriptText() {
+            return (uploadedFileContent || document.getElementById('textInput').value || '').trim();
+        }
+
+        function startBigFiveAnalysis() {
+            const text = getTranscriptText();
+            const wordCount = text.split(/\s+/).filter(w => w.length > 0).length;
+
+            if (wordCount < 50) {
+                showToast('Введіть мінімум 50 слів для аналізу Великої п\'ятірки');
+                return;
+            }
+
+            // Рахує браузер, без ШІ і без мережі
+            const result = analyzeBigFiveText(text);
+
+            if (!result || (result.total_markers === 0 && result.total_signals === 0)) {
+                showToast('Не знайдено мовних ознак. Алгоритм читає лише український текст.');
+                return;
+            }
+
+            currentBigFiveResult = result;
+            document.getElementById('bigFiveModal').classList.add('active');
+            document.getElementById('bigFiveLoading').style.display = 'none';
+            document.getElementById('bigFiveResults').style.display = 'block';
+            document.getElementById('bigFiveError').style.display = 'none';
+            document.getElementById('bigFiveExportBtn').style.display = '';
+            document.getElementById('bigFiveCopyBtn').style.display = '';
+            renderBigFiveResults(result);
+        }
+
+        function closeBigFiveModal() {
+            document.getElementById('bigFiveModal').classList.remove('active');
+            currentBigFiveResult = null;
+        }
+
+        function copyBigFiveResults() {
+            if (!currentBigFiveResult) return;
+            const r = currentBigFiveResult;
+            const traits = ['openness', 'conscientiousness', 'extraversion', 'agreeableness', 'neuroticism'];
+            let text = 'Аналіз Big Five (Велика П\'ятірка)\n';
+            text += '═══════════════════════════════\n\n';
+            for (const t of traits) {
+                const score = r.scores[t];
+                const level = getBigFiveTraitLevel(score);
+                const dominant = (r.dominant_traits || []).includes(t) ? ' ★' : '';
+                text += `${BIG_FIVE_TRAIT_NAMES[t]}: ${score}/10 (${level})${dominant}\n`;
+                if (r.descriptions && r.descriptions[t]) {
+                    text += `  ${r.descriptions[t]}\n`;
+                }
+                text += '\n';
+            }
+            if (r.interpretation) {
+                text += '───────────────────────────────\n';
+                text += 'Загальний висновок:\n' + r.interpretation + '\n';
+            }
+
+            navigator.clipboard.writeText(text).then(() => {
+                showToast('Результати скопійовано в буфер обміну');
+            }).catch(() => {
+                showToast('Помилка копіювання');
+            });
+        }
+
+        let isExportingBigFivePDF = false;
+        function exportBigFiveToPDF() {
+            if (isExportingBigFivePDF) return;
+            if (!currentBigFiveResult) {
+                showToast('Немає результатів для експорту');
+                return;
+            }
+            isExportingBigFivePDF = true;
+            setTimeout(() => { isExportingBigFivePDF = false; }, 3000);
+
+            const r = currentBigFiveResult;
+            const traits = ['openness', 'conscientiousness', 'extraversion', 'agreeableness', 'neuroticism'];
+            const dominantSet = new Set(r.dominant_traits || []);
+
+            let traitsHTML = '';
+            for (const t of traits) {
+                const score = r.scores[t];
+                const level = getBigFiveTraitLevel(score);
+                const color = score >= 7 ? '#16a34a' : score >= 4 ? '#7a2be0' : '#8b7fb5';
+                const desc = (r.descriptions && r.descriptions[t]) ? '<div style="color:#666;font-size:13px;margin-top:4px;">' + escapeHtml(r.descriptions[t]) + '</div>' : '';
+                traitsHTML += '<div style="margin-bottom:16px;">'
+                    + '<div style="display:flex;justify-content:space-between;margin-bottom:4px;">'
+                    + '<span style="font-weight:600;">' + escapeHtml(BIG_FIVE_TRAIT_NAMES[t]) + (dominantSet.has(t) ? ' ★ Домінантна' : '') + '</span>'
+                    + '<span style="color:#666;">' + score + '/10 — ' + escapeHtml(level) + '</span></div>'
+                    + '<div style="height:8px;background:#e5e7eb;border-radius:4px;overflow:hidden;">'
+                    + '<div style="height:100%;width:' + (score * 10) + '%;background:' + color + ';border-radius:4px;"></div></div>'
+                    + desc + '</div>';
+            }
+
+            let interpHTML = '';
+            if (r.interpretation) {
+                interpHTML = '<div style="margin-top:24px;padding:16px;background:#f3f4f6;border-radius:8px;line-height:1.7;">'
+                    + '<h4 style="margin:0 0 8px;font-size:15px;">Загальний висновок</h4>'
+                    + '<p style="margin:0;">' + escapeHtml(r.interpretation) + '</p></div>';
+            }
+
+            const htmlContent = '<!DOCTYPE html><html><head><meta charset="utf-8"><title>Big Five — Аналіз</title>'
+                + '<style>body{font-family:"Segoe UI",sans-serif;max-width:700px;margin:40px auto;padding:0 20px;color:#1a1a2e;}'
+                + 'h1{text-align:center;font-size:22px;margin-bottom:4px;}'
+                + '.subtitle{text-align:center;color:#666;font-size:14px;margin-bottom:32px;}'
+                + '@media print{body{margin:20px;}}</style></head><body>'
+                + '<h1>Аналіз Великої П\'ятірки (Big Five)</h1>'
+                + '<div class="subtitle">Дата: ' + new Date().toLocaleDateString('uk-UA') + '</div>'
+                + traitsHTML + interpHTML
+                + '<div style="margin-top:32px;text-align:center;color:#999;font-size:12px;">Згенеровано LITI — Психолінгвістичний аналіз особистості</div>'
+                + '</body></html>';
+
+            // Use hidden iframe to avoid popup blocker
+            let iframe = document.getElementById('bigFivePrintFrame');
+            if (!iframe) {
+                iframe = document.createElement('iframe');
+                iframe.id = 'bigFivePrintFrame';
+                iframe.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0;';
+                document.body.appendChild(iframe);
+            }
+            const iframeDoc = iframe.contentWindow.document;
+            iframeDoc.open();
+            iframeDoc.write(htmlContent);
+            iframeDoc.close();
+            setTimeout(() => {
+                iframe.contentWindow.focus();
+                iframe.contentWindow.print();
+            }, 400);
+        }
     </script>
 </body>
 </html>
