@@ -840,6 +840,7 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
+            gap: 12px;
             margin-bottom: 12px;
         }
 
@@ -851,6 +852,8 @@
         .score-value {
             font-size: 20px;
             font-weight: 700;
+            white-space: nowrap;
+            flex-shrink: 0;
         }
 
         .score-bar {
@@ -4190,10 +4193,11 @@ C. МАРКЕРИ НИЗЬКОЇ ЗВ'ЯЗАНОСТІ (негативні ін�
                         .score-header {
                             display: flex;
                             justify-content: space-between;
+                            gap: 12px;
                             margin-bottom: 10px;
                         }
                         .score-name { font-weight: 500; font-size: 13px; }
-                        .score-value { font-weight: 700; font-size: 16px; }
+                        .score-value { font-weight: 700; font-size: 16px; white-space: nowrap; flex-shrink: 0; }
                         .score-bar {
                             height: 8px;
                             background: #e5e5e5;
