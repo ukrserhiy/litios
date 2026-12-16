@@ -2554,7 +2554,8 @@ Return ONLY JSON without any additional text.</textarea>
         }
 
         function isOpenRouter() {
-            try { return new URL(apiBase()).hostname.endsWith('openrouter.ai'); } catch (e) { return false; }
+            // лише вбудований пункт списку: «своя адреса» ключ OpenRouter не отримує ніколи
+            return currentProvider() === 'openrouter';
         }
 
         // Ключ потрібен лише OpenRouter; локальним програмам заголовок Authorization не надсилаємо, якщо ключа немає
