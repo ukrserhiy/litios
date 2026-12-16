@@ -1555,14 +1555,14 @@
             <div class="page-header" style="display: flex; justify-content: space-between; align-items: flex-start; gap: 40px; flex-wrap: wrap;">
                 <div style="flex: 1; min-width: 280px;">
                     <h1 class="page-title">Новий аналіз</h1>
-                    <p class="page-subtitle">Завантажте транскрипт інтерв'ю для психолінгвістичного аналізу</p>
+                    <p class="page-subtitle">Додайте текст для психолінгвістичного аналізу</p>
                     <p style="color: var(--text-muted); font-size: 13px; margin-top: 8px;">Історія аналізів зберігається на цьому комп'ютері, у файлі data/liti.db.</p>
                 </div>
                 <div style="flex: 1; min-width: 280px; color: var(--text-secondary); font-size: 14px; line-height: 1.6;">
                     <div style="font-weight: 600; margin-bottom: 8px; color: var(--text-primary);">Три кроки до користування:</div>
                     <div style="margin-bottom: 6px;">1. На сторінці <a href="javascript:void(0)" onclick="showPage('settings')" style="color: var(--accent-primary);">Налаштування</a> оберіть, де працює модель: OpenRouter (потрібен ключ) або програма на вашому комп'ютері: Ollama, LM Studio, Jan (ключ не потрібен). Виберіть модель.</div>
                     <div style="margin-bottom: 6px;">2. На <a href="javascript:void(0)" onclick="showPage('settings')" style="color: var(--accent-primary);">тій же сторінці</a> виберіть шкали для аналізу.</div>
-                    <div>3. На сторінці Аналіз вставте текст інтерв'ю. За бажанням додайте текст резюме і вакансії.</div>
+                    <div>3. На сторінці Аналіз вставте текст для аналізу. За бажанням додайте текст резюме і вакансії.</div>
                 </div>
             </div>
 
@@ -1575,28 +1575,28 @@
 
             <div class="card">
                 <div class="card-header">
-                    <h3 class="card-title">Інформація про кандидата</h3>
+                    <h3 class="card-title">Інформація про особу, яку аналізуємо</h3>
                 </div>
 
                 <div class="form-row">
                     <div class="form-group">
-                        <label class="form-label">Ім'я кандидата *</label>
-                        <input type="text" class="form-input" id="candidateFirstName" placeholder="Іван" autocomplete="off" required maxlength="100" aria-label="Ім'я кандидата">
+                        <label class="form-label">Ім'я *</label>
+                        <input type="text" class="form-input" id="candidateFirstName" placeholder="Іван" autocomplete="off" required maxlength="100" aria-label="Ім'я">
                     </div>
                     <div class="form-group">
-                        <label class="form-label">Прізвище кандидата *</label>
-                        <input type="text" class="form-input" id="candidateLastName" placeholder="Петренко" autocomplete="off" required maxlength="100" aria-label="Прізвище кандидата">
+                        <label class="form-label">Прізвище *</label>
+                        <input type="text" class="form-input" id="candidateLastName" placeholder="Петренко" autocomplete="off" required maxlength="100" aria-label="Прізвище">
                     </div>
                 </div>
                 <div class="form-group" style="margin-top: 16px;">
                     <label class="form-label">Позиція / Посада</label>
-                    <input type="text" class="form-input" id="candidatePosition" placeholder="Software Engineer, Project Manager..." autocomplete="off" maxlength="200" aria-label="Позиція кандидата">
+                    <input type="text" class="form-input" id="candidatePosition" placeholder="Software Engineer, Project Manager..." autocomplete="off" maxlength="200" aria-label="Позиція / Посада">
                 </div>
             </div>
 
             <div class="card">
                 <div class="card-header">
-                    <h3 class="card-title">Транскрипт інтерв'ю</h3>
+                    <h3 class="card-title">Текст для аналізу</h3>
                 </div>
 
                 <div class="tabs">
@@ -1605,7 +1605,7 @@
                 </div>
 
                 <div id="tab-paste" class="tab-content">
-                    <textarea class="form-textarea" id="textInput" placeholder="Вставте текст транскрипту тут..." style="min-height: 200px;" maxlength="100000" aria-label="Транскрипт інтерв'ю"></textarea>
+                    <textarea class="form-textarea" id="textInput" placeholder="Вставте текст для аналізу тут..." style="min-height: 200px;" maxlength="100000" aria-label="Текст для аналізу"></textarea>
                 </div>
 
                 <div id="tab-upload" class="tab-content" style="display: none;">
@@ -2015,7 +2015,7 @@ Return ONLY JSON without any additional text.</textarea>
     <div class="processing-overlay" id="processingOverlay">
         <div class="processing-content">
             <div class="processing-spinner"></div>
-            <div class="processing-title">Аналізуємо транскрипт...</div>
+            <div class="processing-title">Аналізуємо текст...</div>
             <div class="processing-subtitle" id="processingStatus">Обробка тексту</div>
             <div class="processing-progress">
                 <div class="progress-bar">
@@ -3990,13 +3990,13 @@ C. МАРКЕРИ НИЗЬКОЇ ЗВ'ЯЗАНОСТІ (негативні ін�
             const position = document.getElementById('candidatePosition').value.trim();
 
             if (!firstName || !lastName) {
-                alert('Будь ласка, введіть ім\'я та прізвище кандидата');
+                alert('Будь ласка, введіть ім\'я та прізвище');
                 return;
             }
 
             const textContent = uploadedFileContent || document.getElementById('textInput').value.trim();
             if (!textContent) {
-                alert('Будь ласка, завантажте файл або вставте текст транскрипту');
+                alert('Будь ласка, завантажте файл або вставте текст для аналізу');
                 return;
             }
 
