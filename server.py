@@ -1,5 +1,5 @@
 """
-LITI Open Source - Psycholinguistic HR Analysis Tool
+LITI Open Source - Psycholinguistic Analysis Tool
 Flask server with SQLite persistence for self-hosted deployment
 """
 
@@ -431,7 +431,7 @@ def get_demo_result():
     demo_result = {
         "id": 1733999999999,
         "date": "12.12.2025 12:12",
-        "candidateName": "Demo Candidate",
+        "candidateName": "Демо-приклад",
         "model": "demo",
         "isDemo": True,
         "analyzedScales": ["Сумлінність", "Екстраверсія", "Приязність", "Нейротизм", "Відкритість"],
@@ -445,7 +445,7 @@ def get_demo_result():
             "Нейротизм": {"score": 3, "rawResponse": "3"},
             "Відкритість": {"score": 7, "rawResponse": "7"}
         },
-        "inputText": "Demo interview transcript..."
+        "inputText": "Демо-текст..."
     }
     return jsonify(demo_result)
 
