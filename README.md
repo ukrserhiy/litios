@@ -10,7 +10,7 @@
 
 The tool is built for the person being analysed. It is not meant for judging other people.
 
-> **Status.** LITI started as an internal HR tool. In December 2025 we released its code under the MIT license. This repository is now being rebuilt into a self-knowledge tool that runs on the person's own device. The current version still works as described in [How it works today](#how-it-works-today), including the cloud step. The interface still has fields left over from the HR version (candidate name, job vacancy matching); they will be removed.
+> **Status.** LITI started as an internal HR tool. In December 2025 we released its code under the MIT license. This repository is now being rebuilt into a self-knowledge tool that runs on the person's own device. The current version still works as described in [How it works today](#how-it-works-today), including the cloud step.
 
 ## Why
 
@@ -173,7 +173,7 @@ Code: [MIT](LICENSE). Marker descriptions and research materials will be publish
 
 Інструмент зроблено для людини, яку аналізують. Для оцінювання інших людей він не призначений.
 
-> **Стан.** LITI починався як внутрішній HR-інструмент. У грудні 2025 року ми відкрили його код під ліцензією MIT. Зараз цей репозиторій перебудовується в інструмент самопізнання, що працює на пристрої самої людини. Поточна версія працює так, як описано в розділі [Як це працює сьогодні](#як-це-працює-сьогодні), разом із хмарним кроком. В інтерфейсі ще лишилися поля від HR-версії (ім'я кандидата, звірка з вакансією); їх буде прибрано.
+> **Стан.** LITI починався як внутрішній HR-інструмент. У грудні 2025 року ми відкрили його код під ліцензією MIT. Зараз цей репозиторій перебудовується в інструмент самопізнання, що працює на пристрої самої людини. Поточна версія працює так, як описано в розділі [Як це працює сьогодні](#як-це-працює-сьогодні), разом із хмарним кроком.
 
 ## Навіщо
 
@@ -392,6 +392,9 @@ LITI отримав відзнаку «Технологічне рішення �
 Код: [MIT](LICENSE). Описи маркерів і дослідницькі матеріали будуть опубліковані під CC BY 4.0.
 
 ## Changelog
+
+### v1.4.1 (2026-12-16)
+- Прибрано поле «Позиція / Посада», блоки «Вакансія» і «Резюме», звірку з вимогами вакансії та її промпт у Налаштуваннях
 
 ### v1.4.0 (2026-12-16)
 - Кнопка «Велика п'ятірка без ШІ» під блоком «Текст для аналізу»: п'ять рис за словником і будовою мовлення, рахує браузер, модель і ключ не потрібні. Вікно з радаром, копіюванням і PDF. Алгоритм перенесено без змін з LITI SaaS

@@ -77,7 +77,7 @@ def load_defaults():
     db = get_db()
 
     # Save prompts
-    for key in ['systemPrompt', 'personalityPrompt', 'requirementsPrompt']:
+    for key in ['systemPrompt', 'personalityPrompt']:
         if key in defaults:
             db.execute('INSERT OR REPLACE INTO settings (key, value) VALUES (?, ?)',
                       (key, defaults[key]))
@@ -151,7 +151,7 @@ def get_settings():
     return jsonify(settings)
 
 ALLOWED_SETTINGS_KEYS = {'apiKey', 'model', 'selectedModel', 'apiProvider', 'apiBase',
-                         'systemPrompt', 'personalityPrompt', 'requirementsPrompt'}
+                         'systemPrompt', 'personalityPrompt'}
 
 @app.route('/api/settings', methods=['POST'])
 def save_settings():
@@ -193,7 +193,7 @@ def get_prompts():
     db = get_db()
 
     # Get prompts from settings
-    cursor = db.execute("SELECT key, value FROM settings WHERE key IN ('systemPrompt', 'personalityPrompt', 'requirementsPrompt')")
+    cursor = db.execute("SELECT key, value FROM settings WHERE key IN ('systemPrompt', 'personalityPrompt')")
     prompts = {row['key']: row['value'] for row in cursor.fetchall()}
 
     # Get scales
@@ -209,7 +209,6 @@ def get_prompts():
     return jsonify({
         "systemPrompt": prompts.get('systemPrompt', ''),
         "personalityPrompt": prompts.get('personalityPrompt', ''),
-        "requirementsPrompt": prompts.get('requirementsPrompt', ''),
         "scales": scales,
         "models": models
     })
@@ -220,7 +219,7 @@ def save_prompts():
     data = request.get_json()
     db = get_db()
 
-    for key in ['systemPrompt', 'personalityPrompt', 'requirementsPrompt']:
+    for key in ['systemPrompt', 'personalityPrompt']:
         if key in data:
             db.execute('INSERT OR REPLACE INTO settings (key, value) VALUES (?, ?)',
                       (key, data[key]))
@@ -433,7 +432,6 @@ def get_demo_result():
         "id": 1733999999999,
         "date": "12.12.2025 12:12",
         "candidateName": "Demo Candidate",
-        "position": "Software Engineer",
         "model": "demo",
         "isDemo": True,
         "analyzedScales": ["Сумлінність", "Екстраверсія", "Приязність", "Нейротизм", "Відкритість"],
@@ -447,13 +445,7 @@ def get_demo_result():
             "Нейротизм": {"score": 3, "rawResponse": "3"},
             "Відкритість": {"score": 7, "rawResponse": "7"}
         },
-        "requirementsMatch": [
-            {"requirement": "Python experience", "resumeMatch": "yes", "interviewMatch": "yes", "comment": "5+ років підтверджено"},
-            {"requirement": "Team leadership", "resumeMatch": "no", "interviewMatch": "unclear", "comment": "Не згадано в резюме"}
-        ],
-        "inputText": "Demo interview transcript...",
-        "vacancyText": "Demo job description...",
-        "resumeText": "Demo resume..."
+        "inputText": "Demo interview transcript..."
     }
     return jsonify(demo_result)
 

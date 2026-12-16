@@ -556,44 +556,6 @@
             display: block;
         }
 
-        /* Requirements Table */
-        .requirements-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 16px;
-        }
-
-        .requirements-table th,
-        .requirements-table td {
-            padding: 12px 16px;
-            text-align: left;
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        .requirements-table th {
-            background: var(--bg-tertiary);
-            font-weight: 600;
-            font-size: 13px;
-            color: var(--text-secondary);
-        }
-
-        .requirements-table td {
-            font-size: 14px;
-        }
-
-        .requirements-table tr:hover {
-            background: var(--bg-elevated);
-        }
-
-        .match-icon {
-            font-size: 18px;
-            text-align: center;
-        }
-
-        .match-yes { color: var(--success); }
-        .match-no { color: var(--danger); }
-        .match-unclear { color: var(--warning); }
-
         /* Scale List */
         .scale-list {
             display: flex;
@@ -1431,52 +1393,6 @@
             .score-value {
                 font-size: 14px;
             }
-            /* Requirements table mobile */
-            .requirements-table {
-                display: block;
-            }
-            .requirements-table thead {
-                display: none;
-            }
-            .requirements-table tbody {
-                display: block;
-            }
-            .requirements-table tr {
-                display: block;
-                padding: 12px;
-                margin-bottom: 12px;
-                background: var(--bg-tertiary);
-                border-radius: 8px;
-                border-bottom: none !important;
-            }
-            .requirements-table td {
-                display: flex;
-                justify-content: space-between;
-                align-items: center;
-                padding: 6px 0;
-                border-bottom: none;
-                font-size: 13px;
-            }
-            .requirements-table td:before {
-                font-weight: 600;
-                color: var(--text-secondary);
-                font-size: 12px;
-            }
-            .requirements-table td:nth-child(1):before { content: "Вимога"; }
-            .requirements-table td:nth-child(2):before { content: "Резюме"; }
-            .requirements-table td:nth-child(3):before { content: "Інтерв'ю"; }
-            .requirements-table td:nth-child(4):before { content: "Коментар"; }
-            .requirements-table td:nth-child(1) {
-                font-weight: 600;
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 4px;
-            }
-            .requirements-table td:nth-child(4) {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 4px;
-            }
         }
         /* ═══ Big Five Modal ═══ */
         .bigfive-radar-container {
@@ -1657,7 +1573,7 @@
                     <div style="font-weight: 600; margin-bottom: 8px; color: var(--text-primary);">Три кроки до користування:</div>
                     <div style="margin-bottom: 6px;">1. На сторінці <a href="javascript:void(0)" onclick="showPage('settings')" style="color: var(--accent-primary);">Налаштування</a> оберіть, де працює модель: OpenRouter (потрібен ключ) або програма на вашому комп'ютері: Ollama, LM Studio, Jan (ключ не потрібен). Виберіть модель.</div>
                     <div style="margin-bottom: 6px;">2. На <a href="javascript:void(0)" onclick="showPage('settings')" style="color: var(--accent-primary);">тій же сторінці</a> виберіть шкали для аналізу.</div>
-                    <div>3. На сторінці Аналіз вставте текст для аналізу. За бажанням додайте текст резюме і вакансії.</div>
+                    <div>3. На сторінці Аналіз вставте текст для аналізу.</div>
                 </div>
             </div>
 
@@ -1682,10 +1598,6 @@
                         <label class="form-label">Прізвище *</label>
                         <input type="text" class="form-input" id="candidateLastName" placeholder="Петренко" autocomplete="off" required maxlength="100" aria-label="Прізвище">
                     </div>
-                </div>
-                <div class="form-group" style="margin-top: 16px;">
-                    <label class="form-label">Позиція / Посада</label>
-                    <input type="text" class="form-input" id="candidatePosition" placeholder="Software Engineer, Project Manager..." autocomplete="off" maxlength="200" aria-label="Позиція / Посада">
                 </div>
             </div>
 
@@ -1729,82 +1641,6 @@
                         Велика п'ятірка без ШІ
                     </button>
                     <span class="form-hint" style="margin: 0;">Рахує браузер за словником і будовою мовлення, модель не потрібна. Лише для українського тексту.</span>
-                </div>
-            </div>
-
-            <div class="card">
-                <div class="card-header">
-                    <div style="display: flex; align-items: center; gap: 12px;">
-                        <label class="checkbox-wrapper">
-                            <input type="checkbox" id="vacancyEnabled">
-                            <span class="checkmark"></span>
-                        </label>
-                        <h3 class="card-title">Вакансія</h3>
-                    </div>
-                </div>
-                <div id="vacancyContent">
-                    <div class="tabs" style="margin-bottom: 12px;">
-                        <div class="tab active" data-tab="vacancy-paste">Вставити текст</div>
-                        <div class="tab" data-tab="vacancy-upload">Завантажити файл</div>
-                    </div>
-                    <div id="tab-vacancy-paste" class="tab-content">
-                        <textarea class="form-textarea" id="vacancyInput" placeholder="Вставте текст вакансії з вимогами тут..." style="min-height: 150px;" maxlength="50000" aria-label="Текст вакансії"></textarea>
-                    </div>
-                    <div id="tab-vacancy-upload" class="tab-content" style="display: none;">
-                        <div class="upload-area" id="vacancyUploadArea" style="min-height: 120px;">
-                            <div class="upload-icon" style="width: 36px; height: 36px;">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/>
-                                </svg>
-                            </div>
-                            <div class="upload-title" style="font-size: 14px;">Перетягніть файл сюди</div>
-                            <div class="upload-subtitle">(.txt, .md, .docx, .pdf)</div>
-                            <input type="file" id="vacancyFileInput" hidden accept=".txt,.md,.docx,.pdf">
-                        </div>
-                        <div id="vacancyFileInfo" style="display: none; margin-top: 12px; padding: 12px; background: var(--bg-tertiary); border-radius: 8px;">
-                            <span id="vacancyFileName"></span>
-                            <button type="button" onclick="clearVacancyFile()" style="float: right; background: none; border: none; color: var(--text-muted); cursor: pointer;" aria-label="Видалити файл вакансії">✕</button>
-                        </div>
-                    </div>
-                    <p class="form-hint" style="margin-top: 8px;">Вкажіть вимоги до кандидата: досвід роботи, навички, освіта тощо</p>
-                </div>
-            </div>
-
-            <div class="card">
-                <div class="card-header">
-                    <div style="display: flex; align-items: center; gap: 12px;">
-                        <label class="checkbox-wrapper">
-                            <input type="checkbox" id="resumeEnabled">
-                            <span class="checkmark"></span>
-                        </label>
-                        <h3 class="card-title">Резюме</h3>
-                    </div>
-                </div>
-                <div id="resumeContent">
-                    <div class="tabs" style="margin-bottom: 12px;">
-                        <div class="tab active" data-tab="resume-paste">Вставити текст</div>
-                        <div class="tab" data-tab="resume-upload">Завантажити файл</div>
-                    </div>
-                    <div id="tab-resume-paste" class="tab-content">
-                        <textarea class="form-textarea" id="resumeInput" placeholder="Вставте текст резюме кандидата тут..." style="min-height: 150px;" maxlength="50000" aria-label="Текст резюме"></textarea>
-                    </div>
-                    <div id="tab-resume-upload" class="tab-content" style="display: none;">
-                        <div class="upload-area" id="resumeUploadArea" style="min-height: 120px;">
-                            <div class="upload-icon" style="width: 36px; height: 36px;">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/>
-                                </svg>
-                            </div>
-                            <div class="upload-title" style="font-size: 14px;">Перетягніть файл сюди</div>
-                            <div class="upload-subtitle">(.txt, .md, .docx, .pdf)</div>
-                            <input type="file" id="resumeFileInput" hidden accept=".txt,.md,.docx,.pdf">
-                        </div>
-                        <div id="resumeFileInfo" style="display: none; margin-top: 12px; padding: 12px; background: var(--bg-tertiary); border-radius: 8px;">
-                            <span id="resumeFileName"></span>
-                            <button type="button" onclick="clearResumeFile()" style="float: right; background: none; border: none; color: var(--text-muted); cursor: pointer;" aria-label="Видалити файл резюме">✕</button>
-                        </div>
-                    </div>
-                    <p class="form-hint" style="margin-top: 8px;">Резюме буде проаналізовано на відповідність вимогам вакансії</p>
                 </div>
             </div>
 
@@ -1938,45 +1774,6 @@
 
             <div class="card">
                 <div class="card-header">
-                    <h3 class="card-title">Промпт для аналізу відповідності вимогам</h3>
-                    <button type="button" class="btn btn-success btn-sm" id="saveRequirementsPromptBtn" onclick="saveRequirementsPrompt()" style="display: none;">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 16px; height: 16px;">
-                            <path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/>
-                            <polyline points="17,21 17,13 7,13 7,21"/>
-                            <polyline points="7,3 7,8 15,8"/>
-                        </svg>
-                        Зберегти
-                    </button>
-                </div>
-
-                <div class="form-group">
-                    <div class="textarea-wrapper">
-                        <textarea class="form-textarea" id="requirementsPrompt" style="min-height: 200px;" oninput="onRequirementsPromptChange()">You are an HR expert. Analyze the job description and identify key candidate requirements. Then for each requirement, check:
-1. Whether the candidate's resume matches this requirement
-2. Whether the interview transcript confirms or refutes this requirement
-
-Return the result as a JSON array:
-[
-  {
-    "requirement": "requirement name",
-    "resumeMatch": "yes" | "no" | "unclear",
-    "interviewMatch": "yes" | "no" | "unclear",
-    "comment": "brief comment"
-  }
-]
-
-Evaluation rules:
-- "yes" — requirement is clearly confirmed
-- "no" — requirement is not met or refuted
-- "unclear" — insufficient information to conclude
-
-Return ONLY JSON without any additional text.</textarea>
-                    </div>
-                </div>
-            </div>
-
-            <div class="card">
-                <div class="card-header">
                     <h3 class="card-title">Промпт для опису особистості</h3>
                     <button type="button" class="btn btn-success btn-sm" id="savePersonalityPromptBtn" onclick="savePersonalityPrompt()" style="display: none;">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 16px; height: 16px;">
@@ -1996,7 +1793,6 @@ Return ONLY JSON without any additional text.</textarea>
 ДАНІ АНАЛІЗУ:
 
 Кандидат: {{candidateName}}
-Позиція: {{position}}
 
 Оцінки по психологічних шкалах (0-10):
 {{scoresText}}
@@ -2384,8 +2180,6 @@ Return ONLY JSON without any additional text.</textarea>
         let models = [];
         let systemPromptFromServer = '';
         let originalSystemPrompt = '';
-        let requirementsPromptFromServer = '';
-        let originalRequirementsPrompt = '';
         let personalityPromptFromServer = '';
         let originalPersonalityPrompt = '';
         let uploadedFileContent = '';
@@ -2430,7 +2224,6 @@ Return ONLY JSON without any additional text.</textarea>
                 scales = promptsData.scales || [];
                 models = promptsData.models || [];
                 systemPromptFromServer = promptsData.systemPrompt || '';
-                requirementsPromptFromServer = promptsData.requirementsPrompt || document.getElementById('requirementsPrompt').value;
                 personalityPromptFromServer = promptsData.personalityPrompt || document.getElementById('personalityPrompt').value;
 
                 // Load history from server (persistent)
@@ -2443,12 +2236,6 @@ Return ONLY JSON without any additional text.</textarea>
                 // Set system prompt in textarea
                 document.getElementById('systemPrompt').value = systemPromptFromServer;
                 originalSystemPrompt = systemPromptFromServer;
-
-                // Set requirements prompt if loaded from server
-                if (promptsData.requirementsPrompt) {
-                    document.getElementById('requirementsPrompt').value = requirementsPromptFromServer;
-                }
-                originalRequirementsPrompt = document.getElementById('requirementsPrompt').value;
 
                 // Set personality prompt if loaded from server
                 if (promptsData.personalityPrompt) {
@@ -2465,7 +2252,6 @@ Return ONLY JSON without any additional text.</textarea>
                 // Clear candidate fields on page load
                 document.getElementById('candidateFirstName').value = '';
                 document.getElementById('candidateLastName').value = '';
-                document.getElementById('candidatePosition').value = '';
 
                 // Render UI
                 renderScales();
@@ -2743,7 +2529,6 @@ Return ONLY JSON without any additional text.</textarea>
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
                         systemPrompt: document.getElementById('systemPrompt').value,
-                        requirementsPrompt: document.getElementById('requirementsPrompt').value,
                         personalityPrompt: document.getElementById('personalityPrompt').value
                     })
                 });
@@ -3477,31 +3262,6 @@ C. МАРКЕРИ НИЗЬКОЇ ЗВ'ЯЗАНОСТІ (негативні ін�
             }
         }
 
-        // Requirements prompt change handler
-        function onRequirementsPromptChange() {
-            const current = document.getElementById('requirementsPrompt').value;
-            const saveBtn = document.getElementById('saveRequirementsPromptBtn');
-
-            if (current !== originalRequirementsPrompt) {
-                saveBtn.style.display = 'inline-flex';
-            } else {
-                saveBtn.style.display = 'none';
-            }
-        }
-
-        // Save requirements prompt to server
-        async function saveRequirementsPrompt() {
-            const prompt = document.getElementById('requirementsPrompt').value;
-            const success = await savePromptsToServer();
-            if (success) {
-                originalRequirementsPrompt = prompt;
-                document.getElementById('saveRequirementsPromptBtn').style.display = 'none';
-                showToast('Промпт для вимог збережено');
-            } else {
-                showToast('Помилка збереження');
-            }
-        }
-
         // Personality prompt change handler
         function onPersonalityPromptChange() {
             const current = document.getElementById('personalityPrompt').value;
@@ -3677,7 +3437,6 @@ C. МАРКЕРИ НИЗЬКОЇ ЗВ'ЯЗАНОСТІ (негативні ін�
 
                 // Update textareas with new values
                 document.getElementById('systemPrompt').value = promptsData.systemPrompt || '';
-                document.getElementById('requirementsPrompt').value = promptsData.requirementsPrompt || '';
                 document.getElementById('personalityPrompt').value = promptsData.personalityPrompt || '';
 
                 showToast('Налаштування відновлено до стандартних');
@@ -3752,8 +3511,6 @@ C. МАРКЕРИ НИЗЬКОЇ ЗВ'ЯЗАНОСТІ (негативні ін�
         });
 
         // File content variables
-        let vacancyFileContent = '';
-        let resumeFileContent = '';
 
         // Generic file parser function
         async function parseFile(file) {
@@ -3848,98 +3605,6 @@ C. МАРКЕРИ НИЗЬКОЇ ЗВ'ЯЗАНОСТІ (негативні ін�
             fileInput.value = '';
             document.getElementById('fileInfo').style.display = 'none';
             uploadedFileContent = '';
-        }
-
-        // Vacancy File Upload
-        const vacancyUploadArea = document.getElementById('vacancyUploadArea');
-        const vacancyFileInput = document.getElementById('vacancyFileInput');
-
-        vacancyUploadArea.addEventListener('click', () => vacancyFileInput.click());
-
-        vacancyUploadArea.addEventListener('dragover', (e) => {
-            e.preventDefault();
-            vacancyUploadArea.classList.add('dragover');
-        });
-
-        vacancyUploadArea.addEventListener('dragleave', () => {
-            vacancyUploadArea.classList.remove('dragover');
-        });
-
-        vacancyUploadArea.addEventListener('drop', (e) => {
-            e.preventDefault();
-            vacancyUploadArea.classList.remove('dragover');
-            const file = e.dataTransfer.files[0];
-            handleVacancyFile(file);
-        });
-
-        vacancyFileInput.addEventListener('change', (e) => {
-            const file = e.target.files[0];
-            handleVacancyFile(file);
-        });
-
-        async function handleVacancyFile(file) {
-            if (file) {
-                document.getElementById('vacancyFileName').textContent = file.name;
-                document.getElementById('vacancyFileInfo').style.display = 'block';
-                try {
-                    vacancyFileContent = await parseFile(file);
-                } catch (err) {
-                    showToast('Помилка читання файлу: ' + err.message);
-                    clearVacancyFile();
-                }
-            }
-        }
-
-        function clearVacancyFile() {
-            vacancyFileInput.value = '';
-            document.getElementById('vacancyFileInfo').style.display = 'none';
-            vacancyFileContent = '';
-        }
-
-        // Resume File Upload
-        const resumeUploadArea = document.getElementById('resumeUploadArea');
-        const resumeFileInput = document.getElementById('resumeFileInput');
-
-        resumeUploadArea.addEventListener('click', () => resumeFileInput.click());
-
-        resumeUploadArea.addEventListener('dragover', (e) => {
-            e.preventDefault();
-            resumeUploadArea.classList.add('dragover');
-        });
-
-        resumeUploadArea.addEventListener('dragleave', () => {
-            resumeUploadArea.classList.remove('dragover');
-        });
-
-        resumeUploadArea.addEventListener('drop', (e) => {
-            e.preventDefault();
-            resumeUploadArea.classList.remove('dragover');
-            const file = e.dataTransfer.files[0];
-            handleResumeFile(file);
-        });
-
-        resumeFileInput.addEventListener('change', (e) => {
-            const file = e.target.files[0];
-            handleResumeFile(file);
-        });
-
-        async function handleResumeFile(file) {
-            if (file) {
-                document.getElementById('resumeFileName').textContent = file.name;
-                document.getElementById('resumeFileInfo').style.display = 'block';
-                try {
-                    resumeFileContent = await parseFile(file);
-                } catch (err) {
-                    showToast('Помилка читання файлу: ' + err.message);
-                    clearResumeFile();
-                }
-            }
-        }
-
-        function clearResumeFile() {
-            resumeFileInput.value = '';
-            document.getElementById('resumeFileInfo').style.display = 'none';
-            resumeFileContent = '';
         }
 
         // Save model selection to server
@@ -4139,7 +3804,6 @@ C. МАРКЕРИ НИЗЬКОЇ ЗВ'ЯЗАНОСТІ (негативні ін�
         async function startAnalysis() {
             const firstName = document.getElementById('candidateFirstName').value.trim();
             const lastName = document.getElementById('candidateLastName').value.trim();
-            const position = document.getElementById('candidatePosition').value.trim();
 
             if (!firstName || !lastName) {
                 alert('Будь ласка, введіть ім\'я та прізвище');
@@ -4159,17 +3823,6 @@ C. МАРКЕРИ НИЗЬКОЇ ЗВ'ЯЗАНОСТІ (негативні ін�
                 return;
             }
 
-            // Get vacancy and resume data (check file content first, then textarea)
-            const vacancyEnabled = document.getElementById('vacancyEnabled').checked;
-            const resumeEnabled = document.getElementById('resumeEnabled').checked;
-            const vacancyText = vacancyEnabled ? (vacancyFileContent || document.getElementById('vacancyInput').value.trim()) : '';
-            const resumeText = resumeEnabled ? (resumeFileContent || document.getElementById('resumeInput').value.trim()) : '';
-
-            // Warning if vacancy enabled but no text
-            if (vacancyEnabled && !vacancyText) {
-                showToast('Увага: галочка Вакансія стоїть, але текст вакансії пустий!');
-            }
-
             const candidateName = `${firstName} ${lastName}`;
             const overlay = document.getElementById('processingOverlay');
             overlay.classList.add('active');
@@ -4179,10 +3832,9 @@ C. МАРКЕРИ НИЗЬКОЇ ЗВ'ЯЗАНОСТІ (негативні ін�
             isAnalysisCancelled = false;
 
             const enabledScales = scales.filter(s => s.enabled);
-            const totalSteps = enabledScales.length + (vacancyEnabled ? 1 : 0);
+            const totalSteps = enabledScales.length;
             let progress = 0;
             const results = {};
-            let requirementsMatch = null;
 
             try {
                 // Process each scale
@@ -4204,21 +3856,6 @@ C. МАРКЕРИ НИЗЬКОЇ ЗВ'ЯЗАНОСТІ (негативні ін�
                     await new Promise(resolve => setTimeout(resolve, 500));
                 }
 
-                // Analyze requirements matching if vacancy is provided
-                console.log('Requirements check:', { vacancyEnabled, hasVacancyText: !!vacancyText, vacancyTextLength: vacancyText?.length });
-                if (vacancyEnabled && vacancyText) {
-                    // Check if cancelled
-                    if (isAnalysisCancelled) {
-                        throw new Error('Analysis cancelled');
-                    }
-
-                    progress++;
-                    document.getElementById('progressFill').style.width = `${(progress / totalSteps) * 100}%`;
-                    document.getElementById('processingStatus').textContent = `Аналіз відповідності вимогам...`;
-
-                    requirementsMatch = await analyzeRequirements(vacancyText, resumeText, textContent, apiKey, analysisAbortController.signal);
-                }
-
                 // Create new analysis entry - only save analyzed scales
                 const analyzedScores = {};
                 const analyzedScaleNames = [];
@@ -4233,15 +3870,11 @@ C. МАРКЕРИ НИЗЬКОЇ ЗВ'ЯЗАНОСТІ (негативні ін�
                 const newAnalysis = {
                     id: Date.now(),
                     candidateName: candidateName,
-                    position: position || 'Не вказано',
                     date: new Date().toLocaleString('uk-UA'),
                     status: 'completed',
                     scores: analyzedScores,
                     analyzedScales: analyzedScaleNames,
-                    requirementsMatch: requirementsMatch,
                     inputText: textContent,
-                    vacancyText: vacancyText,
-                    resumeText: resumeText,
                     model: document.getElementById('aiModel').value
                 };
 
@@ -4256,12 +3889,7 @@ C. МАРКЕРИ НИЗЬКОЇ ЗВ'ЯЗАНОСТІ (негативні ін�
                 // Clear form
                 document.getElementById('candidateFirstName').value = '';
                 document.getElementById('candidateLastName').value = '';
-                document.getElementById('candidatePosition').value = '';
                 document.getElementById('textInput').value = '';
-                document.getElementById('vacancyInput').value = '';
-                document.getElementById('resumeInput').value = '';
-                document.getElementById('vacancyEnabled').checked = false;
-                document.getElementById('resumeEnabled').checked = false;
                 clearFile();
 
             } catch (error) {
@@ -4277,91 +3905,6 @@ C. МАРКЕРИ НИЗЬКОЇ ЗВ'ЯЗАНОСТІ (негативні ін�
                 document.getElementById('progressFill').style.width = '0%';
                 document.getElementById('progressText').textContent = '0 / 0 шкал';
                 document.getElementById('processingStatus').textContent = 'Обробка тексту';
-            }
-        }
-
-        // Analyze requirements matching
-        async function analyzeRequirements(vacancyText, resumeText, interviewText, apiKey, signal = null) {
-            console.log('analyzeRequirements called:', {
-                vacancyLength: vacancyText?.length,
-                resumeLength: resumeText?.length,
-                interviewLength: interviewText?.length
-            });
-            const model = document.getElementById('aiModel').value;
-            const requirementsPrompt = document.getElementById('requirementsPrompt').value;
-
-            let userContent = `Вакансія:\n${vacancyText}\n\n`;
-            if (resumeText) {
-                userContent += `Резюме кандидата:\n${resumeText}\n\n`;
-            } else {
-                userContent += `Резюме кандидата: НЕ НАДАНО\n\n`;
-            }
-            userContent += `Транскрипт інтерв'ю:\n${interviewText.substring(0, 6000)}`;
-
-            try {
-                const fetchOptions = {
-                    method: 'POST',
-                    headers: apiHeaders(apiKey),
-                    body: JSON.stringify({
-                        model: model,
-                        messages: [
-                            { role: 'system', content: requirementsPrompt },
-                            { role: 'user', content: userContent }
-                        ],
-                        max_tokens: 8000,
-                        temperature: 0.3
-                    })
-                };
-
-                if (signal) {
-                    fetchOptions.signal = signal;
-                }
-
-                const response = await apiFetch('/chat/completions', fetchOptions);
-
-                if (!response.ok) {
-                    let errorDetail = '';
-                    try {
-                        const errorData = await response.json();
-                        errorDetail = errorData.error?.message || '';
-                    } catch (e) {}
-                    console.error('Requirements analysis API error:', response.status, errorDetail);
-                    throw new Error(errorDetail || `API error: ${response.status}`);
-                }
-
-                const data = await response.json();
-
-                // Check if response was truncated
-                if (data.choices[0]?.finish_reason === 'length') {
-                    console.warn('Requirements response was truncated due to max_tokens limit');
-                }
-
-                const content = data.choices[0]?.message?.content || '[]';
-                console.log('Requirements content length:', content.length);
-
-                // Try to parse JSON from response
-                try {
-                    const jsonMatch = content.match(/\[[\s\S]*\]/);
-                    if (jsonMatch) {
-                        const parsed = JSON.parse(jsonMatch[0]);
-                        console.log('Requirements analysis result:', parsed.length, 'requirements found');
-                        return parsed;
-                    }
-                    console.warn('Requirements analysis: no JSON array found in response');
-                    return [];
-                } catch (e) {
-                    console.warn('Requirements analysis: JSON parse error', e);
-                    return [];
-                }
-
-            } catch (error) {
-                if (error.name === 'AbortError') {
-                    return [];
-                }
-                console.error('Requirements analysis error:', error.message);
-                // Show toast so user knows something went wrong
-                showToast(`Помилка аналізу вимог: ${error.message}`);
-                return [];
             }
         }
 
@@ -4494,21 +4037,6 @@ C. МАРКЕРИ НИЗЬКОЇ ЗВ'ЯЗАНОСТІ (негативні ін�
             const avgDark = darkScales.length > 0 ? Math.round(darkScales.reduce((a, s) => a + s.value, 0) / darkScales.length * 10) / 10 : null;
             const riskLevel = avgDark !== null ? (avgDark > 5 ? 'Високий' : avgDark > 3 ? 'Середній' : 'Низький') : 'Н/Д';
 
-            // Requirements match percentage
-            let reqMatchHtml = '';
-            if (analysis.requirementsMatch && analysis.requirementsMatch.length > 0) {
-                const totalReqs = analysis.requirementsMatch.length;
-                const metReqs = analysis.requirementsMatch.filter(r => r.resumeMatch === 'yes' || r.interviewMatch === 'yes').length;
-                const matchPercent = Math.round(metReqs / totalReqs * 100);
-                const matchClass = matchPercent >= 70 ? 'positive' : matchPercent >= 40 ? 'neutral' : 'negative';
-                reqMatchHtml = `
-                    <div class="summary-card">
-                        <div class="summary-label">Відповідність вимогам</div>
-                        <div class="summary-value ${matchClass}">${matchPercent}%</div>
-                    </div>
-                `;
-            }
-
             document.getElementById('resultsSummary').innerHTML = `
                 <div class="summary-card">
                     <div class="summary-label">Загальний профіль</div>
@@ -4528,7 +4056,6 @@ C. МАРКЕРИ НИЗЬКОЇ ЗВ'ЯЗАНОСТІ (негативні ін�
                     <div class="summary-value ${avgDark > 5 ? 'negative' : avgDark > 3 ? 'neutral' : 'positive'}">${riskLevel}</div>
                 </div>
                 ` : ''}
-                ${reqMatchHtml}
                 <div class="summary-card">
                     <div class="summary-label">Оброблено шкал</div>
                     <div class="summary-value">${scaleCount}</div>
@@ -4565,43 +4092,6 @@ C. МАРКЕРИ НИЗЬКОЇ ЗВ'ЯЗАНОСТІ (негативні ін�
                     </div>
                 `;
             }).join('');
-
-            // Add requirements matching table if available
-            if (analysis.requirementsMatch && analysis.requirementsMatch.length > 0) {
-                const matchIcon = (status) => {
-                    if (status === 'yes') return '<span class="match-icon match-yes">&#10003;</span>';
-                    if (status === 'no') return '<span class="match-icon match-no">&#10007;</span>';
-                    return '<span class="match-icon match-unclear">?</span>';
-                };
-
-                document.getElementById('resultsContent').innerHTML += `
-                    <div class="category-section">
-                        <h3 class="category-title">Відповідність вимогам вакансії <span class="category-badge">${analysis.requirementsMatch.length} вимог</span></h3>
-                        <div class="card" style="margin-top: 16px; padding: 0; overflow: hidden;">
-                            <table class="requirements-table">
-                                <thead>
-                                    <tr>
-                                        <th style="width: 40%;">Вимога</th>
-                                        <th style="width: 15%; text-align: center;">Резюме</th>
-                                        <th style="width: 15%; text-align: center;">Інтерв'ю</th>
-                                        <th style="width: 30%;">Коментар</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    ${analysis.requirementsMatch.map(req => `
-                                        <tr>
-                                            <td>${escapeHtml(req.requirement)}</td>
-                                            <td style="text-align: center;">${matchIcon(req.resumeMatch)}</td>
-                                            <td style="text-align: center;">${matchIcon(req.interviewMatch)}</td>
-                                            <td style="color: var(--text-secondary); font-size: 13px;">${escapeHtml(req.comment || '')}</td>
-                                        </tr>
-                                    `).join('')}
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                `;
-            }
 
             showPage('results');
         }
@@ -4968,7 +4458,6 @@ Demo Candidate демонструє збалансований психолог�
 
             const analysis = analysisHistory.find(a => a.id === currentAnalysisId);
             const candidateName = analysis ? analysis.candidateName : 'Кандидат';
-            const position = analysis ? (analysis.position || 'Не вказано') : 'Не вказано';
             const date = analysis ? analysis.date : new Date().toLocaleString('uk-UA');
 
             // Convert markdown to HTML for PDF
@@ -5074,10 +4563,6 @@ Demo Candidate демонструє збалансований психолог�
                         <div class="info-card">
                             <div class="info-label">Кандидат</div>
                             <div class="info-value">${escapeHtml(candidateName)}</div>
-                        </div>
-                        <div class="info-card">
-                            <div class="info-label">Позиція</div>
-                            <div class="info-value">${escapeHtml(position)}</div>
                         </div>
                         <div class="info-card">
                             <div class="info-label">Дата аналізу</div>
