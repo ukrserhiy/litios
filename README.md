@@ -30,7 +30,7 @@ We want the opposite:
 4. LITI shows a score from 0 to 10 for each scale. It does not yet show which markers it found in your text.
 5. History is stored locally in SQLite on the machine where you run LITI.
 
-There is no account, no analytics and no data collection by us. The cloud model call in step 3 is the part we are replacing (see [Roadmap](#roadmap)).
+There is no account, no analytics and no data collection by us. The cloud model call in step 3 is the part we are replacing (see [Roadmap](#roadmap)). What is stored, where the text goes and how to delete it: [PRIVACY.md](PRIVACY.md).
 
 ## Roadmap
 
@@ -193,7 +193,7 @@ Code: [MIT](LICENSE). Marker descriptions and research materials will be publish
 4. LITI показує бал від 0 до 10 за кожною шкалою. Які саме маркери він знайшов у вашому тексті, він поки не показує.
 5. Історія зберігається локально в SQLite на машині, де ви запустили LITI.
 
-Облікового запису, аналітики й збору даних з нашого боку немає. Хмарний виклик моделі з кроку 3 ми якраз замінюємо (див. [План](#план)).
+Облікового запису, аналітики й збору даних з нашого боку немає. Хмарний виклик моделі з кроку 3 ми якраз замінюємо (див. [План](#план)). Що зберігається, куди йде текст і як його видалити: [PRIVACY.md](PRIVACY.md#українська).
 
 ## План
 
@@ -392,6 +392,12 @@ LITI отримав відзнаку «Технологічне рішення �
 Код: [MIT](LICENSE). Описи маркерів і дослідницькі матеріали будуть опубліковані під CC BY 4.0.
 
 ## Changelog
+
+### v1.4.6 (2026-12-16)
+- Окремий файл [PRIVACY.md](PRIVACY.md): що зберігається, куди йде текст, як видалити дані
+- `python server.py` тепер слухає лише цей комп'ютер (127.0.0.1). Раніше LITI був відкритий для всієї локальної мережі, і будь-хто в тій самій Wi-Fi міг прочитати історію та ключ. Щоб відкрити для мережі: `HOST=0.0.0.0`
+- Оновлено flask до 3.1.3 і gunicorn до 27.0.1: у старих версіях були відомі вразливості (CVE-2024-1135, CVE-2024-6827, CVE-2026-27205). Потрібен Python 3.10 або новіший
+- Увімкнено Dependabot і автоматичні перевірки (GitHub Actions) на кожну зміну
 
 ### v1.4.5 (2026-12-16)
 - За замовчуванням увімкнено 5 шкал Big Five замість MBTI і DISC. MBTI і DISC лишаються в Налаштуваннях для порівняння. У вже встановленій програмі зміна з'явиться після «Скинути налаштування» (це видаляє історію аналізів і ключ)

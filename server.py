@@ -451,4 +451,7 @@ def get_demo_result():
 
 if __name__ == '__main__':
     port = int(os.environ.get('PORT', 8080))
-    app.run(host='0.0.0.0', port=port, debug=False)
+    # Only this computer by default: the API has no login and returns the saved key and history.
+    # HOST=0.0.0.0 opens it to the whole network (see PRIVACY.md).
+    host = os.environ.get('HOST', '127.0.0.1')
+    app.run(host=host, port=port, debug=False)

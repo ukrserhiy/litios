@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install -r requirements.txt pip-audit
+      - name: Dependencies have no known vulnerabilities
+        run: pip-audit -r requirements.txt
+      - name: Default prompts file is valid
+        run: |
+          python - <<'EOF'
+          import json
+          d = json.load(open('data/prompts.json', encoding='utf-8'))
+          assert d['scales'] and d['models'], 'scales or models are empty'
+          assert any(s.get('enabled') for s in d['scales']), 'no scale is enabled by default'
+          print(len(d['scales']), 'scales,', len(d['models']), 'models')
+          EOF
+      - name: python server.py starts and listens only on this computer
+        run: |
+          PORT=8080 python server.py &
+          for i in $(seq 30); do curl -sf http://127.0.0.1:8080/ >/dev/null && break; sleep 1; done
+          curl -sf http://127.0.0.1:8080/ | grep -q '<title>'
+          curl -sf http://127.0.0.1:8080/api/prompts | python -c "import sys, json; d = json.load(sys.stdin); assert d['scales'], d"
+          ss -ltn | grep ':8080' | tee /dev/stderr | grep -q '127.0.0.1:8080'
+          kill %1
+      - name: gunicorn (Docker, Procfile) starts
+        run: |
+          rm -f data/liti.db
+          PORT=8081 gunicorn --bind :8081 --workers 1 --threads 8 --timeout 0 server:app &
+          for i in $(seq 30); do curl -sf http://127.0.0.1:8081/ >/dev/null && break; sleep 1; done
+          curl -sf http://127.0.0.1:8081/api/prompts | python -c "import sys, json; d = json.load(sys.stdin); assert d['scales'], d"
+          kill %1
