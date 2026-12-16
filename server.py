@@ -109,7 +109,8 @@ def add_security_headers(response):
         "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
         "font-src 'self' data: https://fonts.gstatic.com; "
         "img-src 'self' data: blob:; "
-        "connect-src 'self' https://openrouter.ai https://*.openrouter.ai; "
+        # Модель може працювати в хмарі (OpenRouter чи інший https-сервер) або на цьому комп'ютері (Ollama, LM Studio, Jan)
+        "connect-src 'self' https: http://localhost:* http://127.0.0.1:*; "
         "worker-src 'self' blob:; "
         "frame-ancestors 'none'; "
         "base-uri 'self'; "
@@ -149,7 +150,8 @@ def get_settings():
     settings = {row['key']: row['value'] for row in cursor.fetchall()}
     return jsonify(settings)
 
-ALLOWED_SETTINGS_KEYS = {'apiKey', 'model', 'selectedModel', 'systemPrompt', 'personalityPrompt', 'requirementsPrompt'}
+ALLOWED_SETTINGS_KEYS = {'apiKey', 'model', 'selectedModel', 'apiProvider', 'apiBase',
+                         'systemPrompt', 'personalityPrompt', 'requirementsPrompt'}
 
 @app.route('/api/settings', methods=['POST'])
 def save_settings():

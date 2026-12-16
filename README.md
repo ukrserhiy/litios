@@ -26,7 +26,7 @@ We want the opposite:
 
 1. You paste a text or transcript: your journal, a voice note transcript, a conversation with yourself.
 2. You choose which scales to analyse.
-3. The text is sent from your browser to a language model through [OpenRouter](https://openrouter.ai) with your own API key. **This step leaves your device.** OpenRouter and the model provider you choose will receive the text.
+3. The text is sent from your browser to a language model. You choose where the model runs. With a local model (Ollama, LM Studio, Jan) the text stays on your computer. With the cloud service [OpenRouter](https://openrouter.ai) and your own API key, **the text leaves your device**: OpenRouter and the model provider you choose will receive it.
 4. LITI shows a score from 0 to 10 for each scale. It does not yet show which markers it found in your text.
 5. History is stored locally in SQLite on the machine where you run LITI.
 
@@ -95,13 +95,27 @@ python server.py
 3. Choose a model. `Gemma 4 31B (FREE)` costs nothing; `Claude Haiku 4.5` gives better results.
 4. Turn on the scales you want.
 
+These steps are for OpenRouter. To run without a key and without sending the text anywhere, see [Run with a local model](#run-with-a-local-model).
+
 Step-by-step guide for beginners: [INSTALL_GUIDE.md](INSTALL_GUIDE.md).
+
+### Run with a local model
+
+No API key, no account, and the text never leaves your computer.
+
+1. Install [Ollama](https://ollama.com/download).
+2. Download an open model in a terminal: `ollama pull gemma3`
+3. In LITI open **Settings**, under «Де працює модель» (where the model runs) choose **Ollama**, press the refresh button next to the model list and pick the model.
+
+[LM Studio](https://lmstudio.ai) and [Jan](https://jan.ai) work the same way: choose them in the same list. In LM Studio, start the server and turn on CORS in its settings. Any other OpenAI-compatible server (llama.cpp, vLLM, your organisation's server) goes under «Інша адреса…» (other address).
+
+We have not yet compared the scores from open models with the cloud ones. Speed depends on the hardware. On a laptop with a 12 GB graphics card, Gemma 4 12B in LM Studio scored 3 scales in 5 seconds and wrote the personality description in 80 seconds. Without a graphics card expect several minutes.
 
 ## Tech stack
 
 - Backend: Python 3.11, Flask, SQLite
 - Frontend: vanilla JavaScript and CSS, no frameworks
-- Models: any model available through OpenRouter
+- Models: any OpenAI-compatible server: a local one (Ollama, LM Studio, Jan, llama.cpp) or the cloud service OpenRouter
 - Deployment: Docker, Gunicorn
 
 ## Project structure
@@ -169,7 +183,7 @@ Code: [MIT](LICENSE). Marker descriptions and research materials will be publish
 
 1. Ви вставляєте текст або транскрипт: свій щоденник, розшифровку голосової нотатки, розмову із собою.
 2. Обираєте шкали для аналізу.
-3. Текст іде з вашого браузера до мовної моделі через [OpenRouter](https://openrouter.ai) з вашим власним API-ключем. **На цьому кроці текст залишає ваш пристрій.** Його отримають OpenRouter і постачальник моделі, яку ви обрали.
+3. Текст іде з вашого браузера до мовної моделі. Де працює модель, обираєте ви. З локальною моделлю (Ollama, LM Studio, Jan) текст лишається на вашому комп'ютері. З хмарним сервісом [OpenRouter](https://openrouter.ai) і вашим власним API-ключем **текст залишає ваш пристрій**: його отримають OpenRouter і постачальник моделі, яку ви обрали.
 4. LITI показує бал від 0 до 10 за кожною шкалою. Які саме маркери він знайшов у вашому тексті, він поки не показує.
 5. Історія зберігається локально в SQLite на машині, де ви запустили LITI.
 
@@ -272,13 +286,27 @@ python server.py
 3. Оберіть модель. `Gemma 4 31B (FREE)` нічого не коштує; `Claude Haiku 4.5` дає кращий результат.
 4. Увімкніть потрібні шкали.
 
+Ці кроки для OpenRouter. Щоб працювати без ключа й нікуди не надсилати текст, див. [Запуск із локальною моделлю](#запуск-із-локальною-моделлю).
+
 Покрокова інструкція для початківців: [INSTALL_GUIDE.md](INSTALL_GUIDE.md).
+
+### Запуск із локальною моделлю
+
+Без API-ключа й облікового запису, текст не залишає ваш комп'ютер.
+
+1. Встановіть [Ollama](https://ollama.com/download).
+2. Завантажте відкриту модель у терміналі: `ollama pull gemma3`
+3. У LITI відкрийте **Налаштування**, у списку «Де працює модель» виберіть **Ollama**, натисніть кнопку оновлення біля списку моделей і оберіть модель.
+
+[LM Studio](https://lmstudio.ai) і [Jan](https://jan.ai) підключаються так само, через той самий список. У LM Studio запустіть сервер і ввімкніть у його налаштуваннях CORS. Будь-який інший OpenAI-сумісний сервер (llama.cpp, vLLM, сервер вашої організації) — пункт «Інша адреса…».
+
+Бали відкритих моделей ми ще не порівнювали з хмарними. Швидкість залежить від заліза. На ноутбуці з відеокартою на 12 ГБ Gemma 4 12B у LM Studio оцінила 3 шкали за 5 секунд, а опис особистості написала за 80 секунд. Без відеокарти розраховуйте на кілька хвилин.
 
 ## Технічний стек
 
 - Backend: Python 3.11, Flask, SQLite
 - Frontend: чистий JavaScript і CSS, без фреймворків
-- Моделі: будь-яка модель, доступна через OpenRouter
+- Моделі: будь-який OpenAI-сумісний сервер: локальний (Ollama, LM Studio, Jan, llama.cpp) або хмарний сервіс OpenRouter
 - Розгортання: Docker, Gunicorn
 
 ## Структура проєкту
@@ -352,6 +380,14 @@ LITI отримав відзнаку «Технологічне рішення �
 Код: [MIT](LICENSE). Описи маркерів і дослідницькі матеріали будуть опубліковані під CC BY 4.0.
 
 ## Changelog
+
+### v1.3.0 (2026-12-16)
+- **Локальні моделі**: у Налаштуваннях новий список «Де працює модель»: OpenRouter, Ollama, LM Studio, Jan або своя адреса будь-якого OpenAI-сумісного сервера
+- API-ключ потрібен лише для OpenRouter; ключ OpenRouter не надсилається ні локальним програмам, ні на свою адресу
+- Моделі, що спершу «думають» (Gemma 4, Qwen), більше не отримують бал 5 за замовчуванням: для локальних моделей «думання» на шкалах вимкнено, а якщо модель не дала числа, LITI показує помилку
+- Список моделей підтягується з обраного сервера; моделі для ембедингів не показуються
+- Якщо сервер не відповідає, LITI пише, що саме перевірити
+- Безпека: браузер може звертатися лише до самого LITI, до https-адрес і до програм на цьому комп'ютері
 
 ### v1.2.2 (2026-12-15)
 - README переписано: англійська версія вгорі, українська нижче; опис відповідає новому напряму (інструмент самопізнання) і прямо каже, чого поточна версія ще не вміє

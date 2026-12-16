@@ -1640,7 +1640,7 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0zM12 9v4M12 17h.01"/>
                 </svg>
-                <span>API-ключ не налаштовано. <a href="javascript:void(0)" onclick="showPage('settings')">Перейдіть до налаштувань</a> для підключення до OpenRouter.</span>
+                <span>Модель не налаштовано. <a href="javascript:void(0)" onclick="showPage('settings')">Перейдіть до налаштувань</a> для підключення до OpenRouter.</span>
             </div>
 
             <div class="card">
@@ -1818,23 +1818,42 @@
 
             <div class="card">
                 <div class="card-header">
-                    <h3 class="card-title">Підключення до OpenRouter</h3>
+                    <h3 class="card-title">Підключення до моделі</h3>
                 </div>
 
                 <div class="form-group">
-                    <label class="form-label">API-ключ OpenRouter</label>
-                    <input type="password" class="form-input" id="apiKey" placeholder="sk-or-v1-..." oninput="checkApiKey()" maxlength="200" pattern="sk-or-.*" aria-label="API-ключ OpenRouter">
-                    <p class="form-hint">
-                        Отримайте API-ключ на <a href="https://openrouter.ai/keys" target="_blank">openrouter.ai/keys</a>.
-                        Поповніть баланс на <a href="https://openrouter.ai/credits" target="_blank">openrouter.ai/credits</a>
-                    </p>
+                    <label class="form-label" for="apiProvider">Де працює модель</label>
+                    <select class="form-select" id="apiProvider" onchange="onProviderChange()">
+                        <option value="openrouter">OpenRouter (хмара)</option>
+                        <option value="ollama">Ollama на цьому комп'ютері</option>
+                        <option value="lmstudio">LM Studio на цьому комп'ютері</option>
+                        <option value="jan">Jan на цьому комп'ютері</option>
+                        <option value="custom">Інша адреса…</option>
+                    </select>
+                    <p class="form-hint">Адреса: <code id="apiBaseShown">https://openrouter.ai/api/v1</code></p>
+                    <p class="form-hint" id="apiProviderHint"></p>
+                </div>
+
+                <div class="form-group" id="apiBaseCustomGroup" style="display: none;">
+                    <label class="form-label" for="apiBaseCustom">Адреса OpenAI-сумісного сервера</label>
+                    <input type="url" class="form-input" id="apiBaseCustom" placeholder="http://localhost:8081/v1" maxlength="300" oninput="renderProviderInfo(); checkApiKey()" onchange="saveProviderSettings()">
+                </div>
+
+                <div class="form-group" id="apiKeyGroup">
+                    <label class="form-label" for="apiKey">API-ключ OpenRouter</label>
+                    <input type="password" class="form-input" id="apiKey" placeholder="sk-or-v1-..." oninput="syncApiKeyFields('apiKey')" maxlength="200" aria-label="API-ключ OpenRouter">
+                </div>
+
+                <div class="form-group" id="apiKeyOptionalGroup" style="display: none;">
+                    <label class="form-label" for="apiKeyOptional">API-ключ (якщо сервер його вимагає)</label>
+                    <input type="password" class="form-input" id="apiKeyOptional" placeholder="Залиште порожнім для Ollama, LM Studio, Jan" oninput="syncApiKeyFields('apiKeyOptional')" maxlength="200" aria-label="API-ключ">
                 </div>
 
                 <div class="form-group">
                     <label class="form-label">Модель ШІ</label>
                     <div style="display: flex; gap: 8px;">
                         <select class="form-select" id="aiModel" style="flex: 1;"></select>
-                        <button type="button" class="btn btn-secondary btn-sm" onclick="fetchOpenRouterModels()" title="Оновити моделі з OpenRouter" id="refreshModelsBtn">
+                        <button type="button" class="btn btn-secondary btn-sm" onclick="fetchOpenRouterModels()" title="Оновити список моделей з обраного сервера" id="refreshModelsBtn">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 16px; height: 16px;">
                                 <path d="M23 4v6h-6"/><path d="M1 20v-6h6"/>
                                 <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
@@ -2126,9 +2145,9 @@ Return ONLY JSON without any additional text.</textarea>
             </div>
 
             <div class="form-group">
-                <label class="form-label">ID моделі (OpenRouter) *</label>
+                <label class="form-label">ID моделі *</label>
                 <input type="text" class="form-input" id="modelId" placeholder="anthropic/claude-sonnet-4" required maxlength="100">
-                <p class="form-hint">Знайдіть ID на <a href="https://openrouter.ai/models" target="_blank">openrouter.ai/models</a></p>
+                <p class="form-hint">Для OpenRouter знайдіть ID на <a href="https://openrouter.ai/models" target="_blank">openrouter.ai/models</a>; для локальної програми це назва моделі, наприклад <code>gemma3</code>.</p>
             </div>
 
             <div class="form-group">
@@ -2509,6 +2528,104 @@ Return ONLY JSON without any additional text.</textarea>
             closeModelsModal();
         }
 
+        // ===== Де працює модель (v1.3.0) =====
+        // Будь-який OpenAI-сумісний сервер: хмарний OpenRouter або програма на цьому комп'ютері.
+        const MODEL_PROVIDERS = {
+            openrouter: { label: 'OpenRouter (хмара)', base: 'https://openrouter.ai/api/v1',
+                hint: 'Потрібен API-ключ: <a href="https://openrouter.ai/keys" target="_blank">openrouter.ai/keys</a>. Поповнити баланс: <a href="https://openrouter.ai/credits" target="_blank">openrouter.ai/credits</a>. Текст для аналізу отримають OpenRouter і постачальник обраної моделі.' },
+            ollama: { label: "Ollama на цьому комп'ютері", base: 'http://localhost:11434/v1',
+                hint: 'Ключ не потрібен, текст не залишає комп\'ютер. Завантажити: <a href="https://ollama.com/download" target="_blank">ollama.com/download</a>. Потім у терміналі: <code>ollama pull gemma3</code>.' },
+            lmstudio: { label: "LM Studio на цьому комп'ютері", base: 'http://localhost:1234/v1',
+                hint: 'Ключ не потрібен, текст не залишає комп\'ютер. Завантажити: <a href="https://lmstudio.ai" target="_blank">lmstudio.ai</a>. У LM Studio завантажте модель, запустіть сервер (вкладка Developer) і увімкніть у його налаштуваннях CORS.' },
+            jan: { label: "Jan на цьому комп'ютері", base: 'http://localhost:1337/v1',
+                hint: 'Ключ не потрібен, текст не залишає комп\'ютер. Завантажити: <a href="https://jan.ai" target="_blank">jan.ai</a>. У Jan завантажте модель і запустіть Local API Server.' },
+            custom: { label: 'Інша адреса…', base: '',
+                hint: 'Будь-який OpenAI-сумісний сервер: llama.cpp, vLLM, сервер вашої організації. Адреса закінчується на <code>/v1</code>. LITI займає порт 8080, тому llama.cpp запускайте на іншому порту, наприклад <code>--port 8081</code>.' }
+        };
+
+        function currentProvider() {
+            return document.getElementById('apiProvider').value || 'openrouter';
+        }
+
+        function apiBase() {
+            const p = currentProvider();
+            const base = p === 'custom' ? document.getElementById('apiBaseCustom').value : MODEL_PROVIDERS[p].base;
+            return (base || '').trim().replace(/\/+$/, '');
+        }
+
+        function isOpenRouter() {
+            try { return new URL(apiBase()).hostname.endsWith('openrouter.ai'); } catch (e) { return false; }
+        }
+
+        // Ключ потрібен лише OpenRouter; локальним програмам заголовок Authorization не надсилаємо, якщо ключа немає
+        function apiHeaders(apiKey) {
+            const h = { 'Content-Type': 'application/json' };
+            // ключ OpenRouter іде лише на OpenRouter, ніколи на локальний чи чужий сервер
+            if (apiKey && (isOpenRouter() || !apiKey.startsWith('sk-or-'))) h['Authorization'] = `Bearer ${apiKey}`;
+            if (isOpenRouter()) {
+                h['HTTP-Referer'] = window.location.origin;
+                h['X-Title'] = 'LITI Open';
+            }
+            return h;
+        }
+
+        function apiReady() {
+            const apiKey = document.getElementById('apiKey').value;
+            if (isOpenRouter()) return !!apiKey && apiKey.startsWith('sk-or-');
+            return /^https?:\/\/.+/.test(apiBase());
+        }
+
+        // fetch до моделі: зрозуміле повідомлення, якщо сервер не відповідає
+        async function apiFetch(path, options) {
+            try {
+                return await fetch(apiBase() + path, options);
+            } catch (e) {
+                if (e.name === 'AbortError') throw e;
+                throw new Error(isOpenRouter()
+                    ? 'Немає з\'єднання з OpenRouter. Перевірте інтернет.'
+                    : `Не вдалося з'єднатися з ${apiBase()}. Перевірте, що програма з моделлю запущена і її сервер увімкнено.`);
+            }
+        }
+
+        function renderProviderInfo() {
+            const p = currentProvider();
+            document.getElementById('apiBaseCustomGroup').style.display = p === 'custom' ? 'block' : 'none';
+            document.getElementById('apiBaseShown').textContent = apiBase() || '—';
+            document.getElementById('apiProviderHint').innerHTML = MODEL_PROVIDERS[p].hint;
+            document.getElementById('apiKeyGroup').style.display = p === 'openrouter' ? 'block' : 'none';
+            document.getElementById('apiKeyOptionalGroup').style.display = p === 'openrouter' ? 'none' : 'block';
+        }
+
+        async function onProviderChange() {
+            renderProviderInfo();
+            await saveProviderSettings();
+            checkApiKey();
+            // для локальної програми одразу підтягуємо її моделі
+            if (!isOpenRouter() && apiReady()) fetchOpenRouterModels();
+        }
+
+        async function saveProviderSettings() {
+            try {
+                await fetch('/api/settings', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        apiProvider: currentProvider(),
+                        apiBase: document.getElementById('apiBaseCustom').value.trim()
+                    })
+                });
+            } catch (e) {
+                console.error('Failed to save provider settings:', e);
+            }
+        }
+
+        function syncApiKeyFields(src) {
+            const v = document.getElementById(src).value;
+            document.getElementById('apiKey').value = v;
+            document.getElementById('apiKeyOptional').value = v;
+            checkApiKey();
+        }
+
         // Load local settings from server (API key and model)
         async function loadLocalSettings() {
             try {
@@ -2517,6 +2634,13 @@ Return ONLY JSON without any additional text.</textarea>
 
                 if (settings.apiKey) {
                     document.getElementById('apiKey').value = settings.apiKey;
+                    document.getElementById('apiKeyOptional').value = settings.apiKey;
+                }
+                if (settings.apiProvider && MODEL_PROVIDERS[settings.apiProvider]) {
+                    document.getElementById('apiProvider').value = settings.apiProvider;
+                }
+                if (settings.apiBase) {
+                    document.getElementById('apiBaseCustom').value = settings.apiBase;
                 }
                 if (settings.selectedModel) {
                     document.getElementById('aiModel').value = settings.selectedModel;
@@ -2524,6 +2648,7 @@ Return ONLY JSON without any additional text.</textarea>
             } catch (error) {
                 console.error('Failed to load settings:', error);
             }
+            renderProviderInfo();
             checkApiKey();
         }
 
@@ -3225,9 +3350,9 @@ C. МАРКЕРИ НИЗЬКОЇ ЗВ'ЯЗАНОСТІ (негативні ін�
             const warning = document.getElementById('apiWarning');
             const btn = document.getElementById('startAnalysisBtn');
 
-            if (apiKey && apiKey.startsWith('sk-or-')) {
+            if (apiReady()) {
                 dot.classList.add('connected');
-                text.textContent = 'API підключено';
+                text.textContent = isOpenRouter() ? 'OpenRouter підключено' : 'Локальна модель';
                 warning.style.display = 'none';
                 btn.disabled = false;
                 // Save API key to server
@@ -3238,7 +3363,7 @@ C. МАРКЕРИ НИЗЬКОЇ ЗВ'ЯЗАНОСТІ (негативні ін�
                 }).catch(err => console.error('Failed to save API key:', err));
             } else {
                 dot.classList.remove('connected');
-                text.textContent = 'API не налаштовано';
+                text.textContent = 'Модель не налаштовано';
                 warning.style.display = 'flex';
                 btn.disabled = true;
             }
@@ -3323,8 +3448,8 @@ C. МАРКЕРИ НИЗЬКОЇ ЗВ'ЯЗАНОСТІ (негативні ін�
         async function fetchOpenRouterModels() {
             const apiKey = document.getElementById('apiKey').value;
 
-            if (!apiKey) {
-                showToast('Спочатку введіть API ключ OpenRouter');
+            if (!apiReady()) {
+                showToast(isOpenRouter() ? 'Спочатку введіть API ключ OpenRouter' : 'Спочатку вкажіть адресу сервера');
                 return;
             }
 
@@ -3333,11 +3458,7 @@ C. МАРКЕРИ НИЗЬКОЇ ЗВ'ЯЗАНОСТІ (негативні ін�
             btn.innerHTML = '<div class="processing-spinner" style="width: 16px; height: 16px;"></div>';
 
             try {
-                const response = await fetch('https://openrouter.ai/api/v1/models', {
-                    headers: {
-                        'Authorization': `Bearer ${apiKey}`
-                    }
-                });
+                const response = await apiFetch('/models', { headers: apiHeaders(apiKey) });
 
                 if (!response.ok) {
                     throw new Error('Помилка API: ' + response.status);
@@ -3345,10 +3466,12 @@ C. МАРКЕРИ НИЗЬКОЇ ЗВ'ЯЗАНОСТІ (негативні ін�
 
                 const data = await response.json();
 
-                // Filter: context >= 8000, exclude vision/image-only models
-                const filteredModels = data.data.filter(model => {
+                // Filter: context >= 8000 (if the server reports it), exclude vision/image/embedding models
+                const local = !isOpenRouter();
+                const filteredModels = (data.data || []).filter(model => {
                     const modelId = model.id.toLowerCase();
-                    return model.context_length >= 8000 &&
+                    return (model.context_length === undefined || model.context_length >= 8000) &&
+                           !modelId.includes('embed') &&
                            !modelId.includes('vision') &&
                            !modelId.includes('image');
                 });
@@ -3360,7 +3483,9 @@ C. МАРКЕРИ НИЗЬКОЇ ЗВ'ЯЗАНОСТІ (негативні ін�
                     const isFree = model.id.includes(':free') || pricePerMillion === 0;
 
                     let provider;
-                    if (isFree) {
+                    if (local) {
+                        provider = 'Локальні';
+                    } else if (isFree) {
                         provider = 'FREE';
                     } else if (pricePerMillion < 0.30) {
                         provider = 'Budget';
@@ -3374,7 +3499,7 @@ C. МАРКЕРИ НИЗЬКОЇ ЗВ'ЯЗАНОСТІ (негативні ін�
 
                     return {
                         id: model.id,
-                        name: `${model.name || model.id} (${priceLabel})`,
+                        name: local ? (model.name || model.id) : `${model.name || model.id} (${priceLabel})`,
                         provider: provider
                     };
                 });
@@ -3386,6 +3511,13 @@ C. МАРКЕРИ НИЗЬКОЇ ЗВ'ЯЗАНОСТІ (негативні ін�
                     if (orderDiff !== 0) return orderDiff;
                     return a.name.localeCompare(b.name);
                 });
+
+                if (newModels.length === 0) {
+                    showToast(!local ? 'Моделей не знайдено' : currentProvider() === 'ollama'
+                        ? 'Ollama працює, але моделей у ній немає. Завантажте модель у терміналі: ollama pull gemma3'
+                        : 'Сервер працює, але мовних моделей у ньому немає. Завантажте модель у програмі.');
+                    return;
+                }
 
                 // Update models
                 models = newModels;
@@ -3417,10 +3549,12 @@ C. МАРКЕРИ НИЗЬКОЇ ЗВ'ЯЗАНОСТІ (негативні ін�
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
                         apiKey: apiKey,
-                        selectedModel: model
+                        selectedModel: model,
+                        apiProvider: currentProvider(),
+                        apiBase: document.getElementById('apiBaseCustom').value.trim()
                     })
                 });
-                showToast('Налаштування API збережено');
+                showToast('Налаштування збережено');
             } catch (error) {
                 console.error('Failed to save API settings:', error);
                 showToast('Помилка збереження налаштувань');
@@ -3936,8 +4070,8 @@ C. МАРКЕРИ НИЗЬКОЇ ЗВ'ЯЗАНОСТІ (негативні ін�
             }
 
             const apiKey = document.getElementById('apiKey').value;
-            if (!apiKey) {
-                alert('Будь ласка, налаштуйте API-ключ OpenRouter');
+            if (!apiReady()) {
+                alert(isOpenRouter() ? 'Будь ласка, налаштуйте API-ключ OpenRouter' : 'Будь ласка, вкажіть адресу сервера з моделлю');
                 showPage('settings');
                 return;
             }
@@ -4084,12 +4218,7 @@ C. МАРКЕРИ НИЗЬКОЇ ЗВ'ЯЗАНОСТІ (негативні ін�
             try {
                 const fetchOptions = {
                     method: 'POST',
-                    headers: {
-                        'Authorization': `Bearer ${apiKey}`,
-                        'HTTP-Referer': window.location.origin,
-                        'X-Title': 'LITI - Psycholinguistic HR Analysis',
-                        'Content-Type': 'application/json',
-                    },
+                    headers: apiHeaders(apiKey),
                     body: JSON.stringify({
                         model: model,
                         messages: [
@@ -4105,7 +4234,7 @@ C. МАРКЕРИ НИЗЬКОЇ ЗВ'ЯЗАНОСТІ (негативні ін�
                     fetchOptions.signal = signal;
                 }
 
-                const response = await fetch('https://openrouter.ai/api/v1/chat/completions', fetchOptions);
+                const response = await apiFetch('/chat/completions', fetchOptions);
 
                 if (!response.ok) {
                     let errorDetail = '';
@@ -4162,20 +4291,17 @@ C. МАРКЕРИ НИЗЬКОЇ ЗВ'ЯЗАНОСТІ (негативні ін�
             try {
                 const fetchOptions = {
                     method: 'POST',
-                    headers: {
-                        'Authorization': `Bearer ${apiKey}`,
-                        'HTTP-Referer': window.location.origin,
-                        'X-Title': 'LITI - Psycholinguistic HR Analysis',
-                        'Content-Type': 'application/json',
-                    },
+                    headers: apiHeaders(apiKey),
                     body: JSON.stringify({
                         model: model,
                         messages: [
                             { role: 'system', content: systemPrompt },
                             { role: 'user', content: `${scalePrompt}\n\nТранскрипт:\n${text.substring(0, 8000)}` }
                         ],
-                        max_tokens: 50,
-                        temperature: 0.1
+                        max_tokens: 2000, // моделі, що «думають» (Gemma 4, Qwen), витрачають токени до відповіді
+                        temperature: 0.1,
+                        // локальна модель: вимкнути «думання» для одного числа (LM Studio: 11 с → 2 с на шкалу)
+                        ...(isOpenRouter() ? {} : { reasoning_effort: 'none' })
                     })
                 };
 
@@ -4184,10 +4310,10 @@ C. МАРКЕРИ НИЗЬКОЇ ЗВ'ЯЗАНОСТІ (негативні ін�
                     fetchOptions.signal = signal;
                 }
 
-                const response = await fetch('https://openrouter.ai/api/v1/chat/completions', fetchOptions);
+                const response = await apiFetch('/chat/completions', fetchOptions);
 
                 if (!response.ok) {
-                    // Try to get actual error message from OpenRouter
+                    // Try to get actual error message from the model server
                     let errorDetail = '';
                     try {
                         const errorData = await response.json();
@@ -4207,15 +4333,17 @@ C. МАРКЕРИ НИЗЬКОЇ ЗВ'ЯЗАНОСТІ (негативні ін�
                     } else if (response.status === 401) {
                         throw new Error('Невірний API ключ. Перевірте налаштування.');
                     } else if (response.status === 402) {
-                        throw new Error('Недостатньо коштів на балансі OpenRouter.');
+                        throw new Error(isOpenRouter() ? 'Недостатньо коштів на балансі OpenRouter.' : 'Сервер моделі відповів 402: оплата або ліміт.');
                     } else {
                         throw new Error(`Помилка сервера: ${response.status}${errorDetail ? ` - ${errorDetail}` : ''}`);
                     }
                 }
 
                 const data = await response.json();
-                const content = data.choices[0]?.message?.content || '5';
-                const score = parseInt(content.match(/\d+/)?.[0] || '5');
+                const content = data.choices[0]?.message?.content || '';
+                const digits = content.match(/\d+/);
+                if (!digits) throw new Error('модель не повернула число. Спробуйте іншу модель.');
+                const score = parseInt(digits[0]);
                 return Math.min(10, Math.max(0, score));
 
             } catch (error) {
@@ -4577,12 +4705,12 @@ C. МАРКЕРИ НИЗЬКОЇ ЗВ'ЯЗАНОСТІ (негативні ін�
 
             // Check for API key
             const apiKey = document.getElementById('apiKey').value;
-            if (!apiKey) {
+            if (!apiReady()) {
                 document.getElementById('personalityLoading').style.display = 'none';
                 document.getElementById('personalityText').innerHTML = `
                     <div style="text-align: center; padding: 40px; color: var(--text-muted);">
-                        <p>Для генерації опису особистості потрібен API ключ OpenRouter.</p>
-                        <p style="margin-top: 12px;">Перейдіть в Налаштування та введіть ваш API ключ.</p>
+                        <p>Для генерації опису особистості потрібна налаштована модель.</p>
+                        <p style="margin-top: 12px;">Перейдіть в Налаштування: виберіть, де працює модель.</p>
                     </div>
                 `;
                 return;
@@ -4604,12 +4732,9 @@ C. МАРКЕРИ НИЗЬКОЇ ЗВ'ЯЗАНОСТІ (негативні ін�
 
                 const selectedModel = document.getElementById('aiModel').value || 'anthropic/claude-haiku-4.5';
 
-                const response = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+                const response = await apiFetch('/chat/completions', {
                     method: 'POST',
-                    headers: {
-                        'Authorization': `Bearer ${apiKey}`,
-                        'Content-Type': 'application/json'
-                    },
+                    headers: apiHeaders(apiKey),
                     body: JSON.stringify({
                         model: selectedModel,
                         messages: [
@@ -4630,7 +4755,7 @@ C. МАРКЕРИ НИЗЬКОЇ ЗВ'ЯЗАНОСТІ (негативні ін�
                     if (response.status === 401) {
                         throw new Error('Невірний API ключ');
                     } else if (response.status === 402) {
-                        throw new Error('Недостатньо коштів на балансі OpenRouter');
+                        throw new Error(isOpenRouter() ? 'Недостатньо коштів на балансі OpenRouter' : 'Сервер моделі відповів 402: оплата або ліміт');
                     } else if (response.status === 429) {
                         throw new Error('Ліміт запитів перевищено, спробуйте пізніше');
                     } else {
@@ -4653,7 +4778,7 @@ C. МАРКЕРИ НИЗЬКОЇ ЗВ'ЯЗАНОСТІ (негативні ін�
                 document.getElementById('personalityText').innerHTML = `
                     <div style="text-align: center; padding: 40px; color: var(--danger);">
                         <p>Помилка генерації опису: ${error.message}</p>
-                        <p style="margin-top: 12px; color: var(--text-muted);">Перевірте налаштування API ключа та спробуйте ще раз.</p>
+                        <p style="margin-top: 12px; color: var(--text-muted);">Перевірте налаштування моделі та спробуйте ще раз.</p>
                     </div>
                 `;
             }
