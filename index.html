@@ -1556,13 +1556,13 @@
                 <div style="flex: 1; min-width: 280px;">
                     <h1 class="page-title">Новий аналіз</h1>
                     <p class="page-subtitle">Завантажте транскрипт інтерв'ю для психолінгвістичного аналізу</p>
-                    <p style="color: var(--text-muted); font-size: 13px; margin-top: 8px;">Це демо-версія LITI. Ваші дані не зберігаються після оновлення сторінки або закриття браузера.</p>
+                    <p style="color: var(--text-muted); font-size: 13px; margin-top: 8px;">Історія аналізів зберігається на цьому комп'ютері, у файлі data/liti.db.</p>
                 </div>
                 <div style="flex: 1; min-width: 280px; color: var(--text-secondary); font-size: 14px; line-height: 1.6;">
                     <div style="font-weight: 600; margin-bottom: 8px; color: var(--text-primary);">Три кроки до користування:</div>
-                    <div style="margin-bottom: 6px;">1. Вставте токен для ШІ на сторінці <a href="javascript:void(0)" onclick="showPage('settings')" style="color: var(--accent-primary);">Налаштування</a> і виберіть модель ШІ</div>
-                    <div style="margin-bottom: 6px;">2. Виберіть на <a href="javascript:void(0)" onclick="showPage('settings')" style="color: var(--accent-primary);">тій же сторінці</a> шкали для аналізу</div>
-                    <div>3. На сторінці Аналіз додайте текст інтерв'ю для аналізу (опціонально: можете також додати для аналізу текст з резюме і текст вакансії)</div>
+                    <div style="margin-bottom: 6px;">1. На сторінці <a href="javascript:void(0)" onclick="showPage('settings')" style="color: var(--accent-primary);">Налаштування</a> оберіть, де працює модель: OpenRouter (потрібен ключ) або програма на вашому комп'ютері: Ollama, LM Studio, Jan (ключ не потрібен). Виберіть модель.</div>
+                    <div style="margin-bottom: 6px;">2. На <a href="javascript:void(0)" onclick="showPage('settings')" style="color: var(--accent-primary);">тій же сторінці</a> виберіть шкали для аналізу.</div>
+                    <div>3. На сторінці Аналіз вставте текст інтерв'ю. За бажанням додайте текст резюме і вакансії.</div>
                 </div>
             </div>
 
@@ -1570,7 +1570,7 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0zM12 9v4M12 17h.01"/>
                 </svg>
-                <span>Модель не налаштовано. <a href="javascript:void(0)" onclick="showPage('settings')">Перейдіть до налаштувань</a> для підключення до OpenRouter.</span>
+                <span>Модель не налаштовано. <a href="javascript:void(0)" onclick="showPage('settings')">Перейдіть до налаштувань</a>, щоб підключити модель.</span>
             </div>
 
             <div class="card">
